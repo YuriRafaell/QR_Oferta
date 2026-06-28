@@ -1,0 +1,80 @@
+.page {
+  @apply min-h-screen bg-white flex flex-col px-5 pt-8 pb-8;
+}
+
+.back {
+  @apply text-gray-400 text-sm font-body mb-6 self-start;
+}
+
+.top {
+  @apply mb-8;
+}
+
+.eyebrow {
+  @apply font-body text-xs text-nd-red font-extrabold uppercase tracking-widest mb-1;
+}
+
+.headline {
+  @apply font-display text-nd-blue leading-none mb-1;
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+}
+
+.sub {
+  @apply font-body text-gray-500 text-sm;
+}
+
+.form {
+  @apply flex-1 flex flex-col gap-5;
+}
+
+.field {
+  @apply flex flex-col gap-1;
+}
+
+.label {
+  @apply font-body text-xs text-gray-500 uppercase tracking-wider;
+}
+
+.labelHint {
+  @apply font-body text-xs text-gray-400 normal-case tracking-normal;
+}
+
+.input {
+  @apply w-full bg-white border border-gray-300 rounded-xl px-4 py-3.5
+         font-body text-gray-900 text-base placeholder:text-gray-400
+         focus:outline-none focus:border-nd-red transition-colors;
+}
+
+.inputError {
+  @apply border-nd-red;
+}
+
+.errorMsg {
+  @apply font-body text-xs text-nd-red;
+}
+
+.forgotBtn {
+  @apply font-body text-xs text-gray-400 text-right self-end -mt-3 hover:text-nd-red;
+}
+
+.globalError {
+  @apply flex items-center gap-2 bg-red-50 border border-red-200
+         rounded-xl px-4 py-3 font-body text-sm text-nd-red;
+}
+
+.actions {
+  @apply flex flex-col gap-3 mt-auto;
+}
+
+.submitBtn {
+  @apply w-full bg-nd-red text-white font-body font-black text-lg py-4 rounded-2xl
+         active:scale-95 transition-transform disabled:opacity-40 disabled:pointer-events-none;
+}
+
+.registerLink {
+  @apply text-center font-body text-sm text-gray-500;
+}
+
+.registerLinkBtn {
+  @apply text-nd-red font-bold;
+}

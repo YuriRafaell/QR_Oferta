@@ -1,0 +1,98 @@
+.page {
+  @apply min-h-screen bg-white flex flex-col;
+}
+
+.top {
+  @apply px-5 pt-10 pb-6;
+}
+
+.backBtn {
+  @apply font-body text-xs text-gray-400 uppercase tracking-wider mb-6
+         flex items-center gap-2 active:opacity-60;
+}
+
+.eyebrow {
+  @apply font-body text-xs text-nd-red font-extrabold uppercase tracking-widest mb-1;
+}
+
+.headline {
+  @apply font-display text-nd-blue leading-none;
+  font-size: clamp(2.5rem, 12vw, 4rem);
+}
+
+.body {
+  @apply flex-1 px-4 space-y-4;
+}
+
+.productRow {
+  @apply bg-gray-50 border border-gray-200 rounded-2xl p-4 flex items-center gap-4;
+}
+
+.productEmoji {
+  @apply text-4xl;
+}
+
+.productInfo {
+  @apply flex-1;
+}
+
+.productName {
+  @apply font-body font-bold text-nd-blue text-sm;
+}
+
+.productPricing {
+  @apply flex items-baseline gap-2 mt-1;
+}
+
+.finalPrice {
+  @apply font-display text-nd-red;
+  font-size: 1.5rem;
+}
+
+.originalPrice {
+  @apply font-body text-gray-400 text-sm line-through;
+}
+
+.howToUse {
+  @apply border border-gray-200 rounded-2xl p-4;
+}
+
+.howTitle {
+  @apply font-body font-extrabold text-gray-400 text-xs uppercase tracking-widest mb-3;
+}
+
+.stepList {
+  @apply space-y-2;
+}
+
+.step {
+  @apply flex items-start gap-3;
+}
+
+.stepNum {
+  @apply font-display text-nd-red text-lg leading-tight w-5 flex-shrink-0;
+}
+
+.stepText {
+  @apply font-body text-sm text-gray-600;
+}
+
+.confirmBtn {
+  @apply w-full bg-nd-red text-white font-body font-black text-base py-5 rounded-2xl
+         active:scale-95 transition-transform;
+}
+
+.successMsg {
+  @apply w-full bg-green-50 border border-green-300 text-green-700
+         font-body font-bold text-base py-5 rounded-2xl text-center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.legalNote {
+  @apply text-center font-body text-xs text-gray-400 pb-8;
+}

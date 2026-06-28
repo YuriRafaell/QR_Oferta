@@ -1,0 +1,15 @@
+.wrapper {
+  @apply flex items-baseline gap-2 mb-3;
+}
+
+.icon {
+  @apply font-display text-nd-orange text-lg leading-none;
+}
+
+.title {
+  @apply font-body font-extrabold text-nd-blue text-sm uppercase tracking-wider;
+}
+
+.subtitle {
+  @apply font-body text-xs text-gray-400;
+}

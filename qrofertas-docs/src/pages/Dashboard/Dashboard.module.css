@@ -1,0 +1,619 @@
+/* ═══════════════════════════════════════════════════════
+   DASHBOARD — responsive, web-first, no emojis
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Admin login ── */
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  padding: 1rem;
+}
+
+.loginCard {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.loginBrand {
+  @apply font-body font-extrabold tracking-widest text-nd-red;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+}
+
+.loginTitle {
+  @apply font-display text-nd-blue;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.loginDesc {
+  @apply font-body text-sm text-gray-400;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.loginLabel {
+  @apply font-body text-xs font-bold text-gray-500 uppercase tracking-wide;
+  margin-top: 0.75rem;
+}
+
+.loginInput {
+  @apply font-body text-sm text-gray-900 border border-gray-200 rounded-xl;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.loginInput:focus {
+  border-color: #004B87;
+}
+
+.loginInputErr {
+  border-color: #C8102E !important;
+}
+
+.loginError {
+  @apply font-body text-sm text-nd-red;
+}
+
+.loginBtn {
+  @apply font-body font-black text-white bg-nd-red rounded-xl;
+  padding: 0.875rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s;
+}
+
+.loginBtn:hover { opacity: 0.9; }
+
+.loginHint {
+  @apply font-body text-xs text-gray-400 text-center;
+  margin-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+}
+
+/* ── Page shell ── */
+.page {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* ── Header ── */
+.header {
+  @apply bg-nd-blue;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.headerBrand {
+  @apply font-display text-white;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+.headerSep {
+  @apply text-white/30 font-body;
+  font-size: 1rem;
+}
+
+.headerStore {
+  @apply font-body text-white/70 text-sm;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.periodTabs {
+  display: flex;
+  gap: 0.25rem;
+  background: rgba(255,255,255,0.1);
+  border-radius: 0.625rem;
+  padding: 0.2rem;
+}
+
+.tab {
+  @apply font-body text-xs text-white/60;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.4rem;
+  transition: all 0.15s;
+}
+
+.tab:hover { @apply text-white/90; }
+
+.tabActive {
+  @apply font-body text-xs font-bold text-nd-blue;
+  background: #fff;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.4rem;
+}
+
+.logoutBtn {
+  @apply font-body text-xs text-white/50 border border-white/20 rounded-lg;
+  padding: 0.35rem 0.75rem;
+  transition: all 0.15s;
+}
+
+.logoutBtn:hover { @apply text-white/80 border-white/40; }
+
+/* ── Body ── */
+.body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .body { padding: 1.5rem 1.5rem 3rem; gap: 1.25rem; }
+}
+
+@media (min-width: 1200px) {
+  .body { padding: 2rem 2rem 3rem; }
+}
+
+/* ── Banners ── */
+.mockBanner {
+  @apply font-body text-xs text-center;
+  background: #fef9c3;
+  border: 1px solid #fef08a;
+  color: #854d0e;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.alertBanner {
+  @apply font-body text-sm font-bold;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a3412;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+}
+
+/* ── Loading ── */
+.loadingWrap {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 0;
+}
+
+.spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #C8102E;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── KPI grid ── */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .kpiGrid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.kpi {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.kpiLabel {
+  @apply font-body text-gray-400 uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+
+.kpiValue {
+  @apply font-display leading-none;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  margin-bottom: 0.25rem;
+}
+
+.kpiSub {
+  @apply font-body text-gray-400;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* ── ROI strip ── */
+.roiStrip {
+  @apply bg-nd-blue;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.roiText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.roiLabel {
+  @apply font-body text-white/50 uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+.roiValue {
+  @apply font-display text-white;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1;
+}
+
+.roiSub {
+  @apply font-body text-white/60;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.roiBarWrap {
+  flex: 1;
+  min-width: 140px;
+}
+
+.roiBarTrack {
+  height: 10px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.roiBarFill {
+  height: 100%;
+  background: #C8102E;
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.roiBarLegend {
+  @apply font-body text-white/40;
+  font-size: 0.7rem;
+  text-align: right;
+}
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.cardBlue {
+  @apply bg-nd-blue border-nd-blue;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 0.5rem;
+}
+
+.cardTitle {
+  @apply font-body font-extrabold text-gray-400 uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+}
+
+.cardTitleWhite {
+  @apply font-body font-extrabold text-white/60 uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  padding: 1rem 1.25rem 0.75rem;
+}
+
+.cardSub {
+  @apply font-body text-gray-400;
+  font-size: 0.72rem;
+}
+
+.badge {
+  @apply font-body text-xs font-bold text-white bg-nd-red;
+  padding: 0.15rem 0.5rem;
+  border-radius: 99px;
+}
+
+/* ── SVG Chart ── */
+.chartWrap {
+  padding: 0.5rem 0.75rem 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 140px;
+  max-height: 260px;
+  font-family: inherit;
+}
+
+/* ── Two-column row ── */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .row2 { grid-template-columns: 3fr 2fr; }
+}
+
+/* ── Tables ── */
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: inherit;
+}
+
+.th {
+  @apply font-body text-gray-400 uppercase text-left;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1.25rem 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.thR {
+  @apply font-body text-gray-400 uppercase text-right;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1.25rem 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.thC {
+  @apply font-body text-gray-400 uppercase text-center;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 0.75rem 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.tr {
+  border-bottom: 1px solid #f8fafc;
+  transition: background 0.1s;
+}
+
+.tr:hover { background: #f8fafc; }
+.tr:last-child { border-bottom: none; }
+
+.trAlert { background: #fff5f5 !important; }
+.trAlert:hover { background: #fee2e2 !important; }
+
+.td {
+  @apply font-body text-nd-blue text-sm;
+  padding: 0.625rem 1.25rem;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tdMuted {
+  @apply font-body text-gray-400 text-sm;
+  padding: 0.625rem 1.25rem;
+  white-space: nowrap;
+}
+
+.tdR {
+  @apply font-body text-sm text-right text-gray-500;
+  padding: 0.625rem 1.25rem;
+  white-space: nowrap;
+}
+
+.tdRBold {
+  @apply font-body font-bold text-sm text-right text-nd-red;
+  padding: 0.625rem 1.25rem;
+  white-space: nowrap;
+}
+
+.tdC {
+  @apply font-body text-sm text-center text-gray-500;
+  padding: 0.625rem 0.75rem;
+}
+
+.tdEmpty {
+  @apply font-body text-sm text-gray-300 text-center;
+  padding: 1.5rem;
+}
+
+/* ── Status chips ── */
+.chipAlert {
+  @apply font-body font-bold text-white bg-nd-red;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.chipOk {
+  @apply font-body font-bold text-white;
+  background: #16a34a;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ── Corridor bars (in card) ── */
+.corrRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1.25rem;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.corrRow:last-child { border-bottom: none; }
+
+.corrLabel {
+  @apply font-body font-bold text-nd-blue;
+  font-size: 0.78rem;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.corrTrack {
+  flex: 1;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.corrBar {
+  height: 100%;
+  background: #C8102E;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+.corrMeta {
+  @apply font-body text-gray-400;
+  font-size: 0.72rem;
+  width: 56px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.corrValue {
+  @apply font-body font-bold text-nd-red;
+  font-size: 0.78rem;
+  width: 72px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Billing table (dark bg) ── */
+.tableDark {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+}
+
+.tableDark td {
+  @apply font-body text-sm text-white/70;
+  padding: 0.5rem 1.25rem;
+}
+
+.tdDarkR {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tfootRow td {
+  @apply font-body font-black text-white text-base;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.billStatus {
+  @apply font-body text-xs text-white/40 text-right;
+  padding: 0.25rem 1.25rem 0.75rem;
+}
+
+/* ── Summary grid ── */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 0.5rem 0;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.5rem;
+  border-right: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.summaryItem:nth-child(3),
+.summaryItem:nth-child(6) { border-right: none; }
+
+.summaryItem:nth-child(4),
+.summaryItem:nth-child(5),
+.summaryItem:nth-child(6) { border-bottom: none; }
+
+.summaryVal {
+  @apply font-display text-nd-red leading-none;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  margin-bottom: 0.2rem;
+}
+
+.summaryKey {
+  @apply font-body text-gray-400 text-center;
+  font-size: 0.65rem;
+  line-height: 1.3;
+}
+
+.empty {
+  @apply font-body text-sm text-gray-300 text-center;
+  padding: 1.5rem;
+}

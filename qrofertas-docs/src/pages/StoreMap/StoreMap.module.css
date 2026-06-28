@@ -1,0 +1,150 @@
+.page {
+  @apply min-h-screen bg-white flex flex-col;
+}
+
+.header {
+  @apply flex items-center justify-between px-5 pt-8 pb-3 bg-white;
+}
+
+.back {
+  @apply text-gray-400 text-sm font-body font-medium;
+}
+
+.title {
+  @apply text-nd-blue font-display text-base tracking-wide font-bold;
+}
+
+/* ── Status de posição ── */
+.posBadge {
+  @apply mx-4 mb-2 flex items-center gap-2 bg-blue-50 border border-nd-blue/30
+         rounded-lg px-3 py-2 text-sm font-body text-nd-blue;
+}
+
+.posDot {
+  @apply w-2.5 h-2.5 rounded-full bg-nd-blue flex-shrink-0;
+}
+
+.changeBtn {
+  @apply ml-auto text-xs text-nd-blue underline font-body;
+}
+
+.selectPrompt {
+  @apply mx-4 mb-2 text-xs text-gray-400 font-body text-center
+         bg-gray-50 border border-gray-200 rounded-lg px-3 py-2;
+}
+
+.routeHint {
+  @apply mx-4 mb-1 text-xs text-nd-blue/70 font-body text-center;
+}
+
+/* ── Botão "Ver ofertas do corredor" ── */
+.goToOffersBtn {
+  @apply mx-4 mb-2 font-body font-black text-sm text-white
+         bg-nd-red rounded-xl px-4 py-3 text-center
+         active:scale-95 transition-transform;
+}
+
+/* ── Busca ── */
+.searchRow {
+  @apply px-4 mb-2 space-y-1.5;
+}
+
+.searchBox {
+  @apply relative flex items-center;
+}
+
+.icon {
+  @apply absolute left-3 text-sm pointer-events-none;
+}
+
+.input {
+  @apply w-full bg-white text-gray-900 placeholder-gray-400 font-body text-sm
+         pl-9 pr-9 py-2.5 rounded-xl border border-gray-300 outline-none
+         focus:border-nd-red transition-colors shadow-sm;
+}
+
+.clear {
+  @apply absolute right-3 text-gray-400 text-sm font-body;
+}
+
+.found {
+  @apply bg-blue-50 border border-nd-blue/30 rounded-lg px-3 py-2
+         text-sm font-body text-nd-blue;
+}
+
+.foundNoPos {
+  @apply bg-orange-50 border border-nd-orange/30 rounded-lg px-3 py-2
+         text-sm font-body text-nd-orange;
+}
+
+.notFound {
+  @apply text-sm font-body text-gray-400 px-1;
+}
+
+/* ── Chips ── */
+.chips {
+  @apply px-4 mb-2 flex flex-wrap gap-2;
+}
+
+.chip {
+  @apply bg-white text-gray-500 text-xs font-body px-3 py-1.5 rounded-full
+         border border-gray-200 shadow-sm;
+}
+
+/* ── Mapa ── */
+.mapWrap {
+  @apply flex-1 px-2 min-h-0 overflow-hidden;
+}
+
+.map {
+  @apply w-full block;
+  max-height: calc(100svh - 260px);
+}
+
+/* ── Animações ── */
+.routeLine {
+  animation: march 0.4s linear infinite;
+}
+
+@keyframes march {
+  to { stroke-dashoffset: -16; }
+}
+
+.youPulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: yp 2s ease-in-out infinite;
+}
+
+@keyframes yp {
+  0%, 100% { transform: scale(1);   opacity: 0.15; }
+  50%       { transform: scale(1.4); opacity: 0.3;  }
+}
+
+.destPulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dp 1.4s ease-in-out infinite;
+}
+
+@keyframes dp {
+  0%, 100% { transform: scale(1);   opacity: 0.15; }
+  50%       { transform: scale(1.5); opacity: 0.35; }
+}
+
+/* ── Legenda ── */
+.legend {
+  @apply flex items-center justify-center gap-5 px-5 py-3 border-t border-gray-100 bg-white;
+}
+
+.li {
+  @apply flex items-center gap-1.5 text-xs text-gray-400 font-body;
+}
+
+.ldot {
+  @apply w-2.5 h-2.5 rounded-full flex-shrink-0;
+}
+
+.lline {
+  @apply flex-shrink-0 h-0.5 w-6 bg-blue-500;
+}

@@ -1,0 +1,162 @@
+.page {
+  @apply min-h-screen bg-gray-50;
+  padding-bottom: 5rem;
+}
+
+/* ── Top bar ── */
+.topBar {
+  @apply bg-white flex items-center px-4 py-3.5 gap-3;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.back {
+  @apply text-gray-400 flex-shrink-0 active:text-nd-blue transition-colors;
+}
+
+.topCenter {
+  @apply flex-1 text-center;
+}
+
+.storeName {
+  @apply font-display text-nd-blue leading-none;
+  font-size: 1rem;
+}
+
+.locationLine {
+  @apply font-body text-xs text-gray-400 mt-0.5;
+}
+
+.topRight {
+  @apply w-5 flex-shrink-0;
+}
+
+/* ── Corridor tabs ── */
+.corridorTabsWrap {
+  @apply bg-white border-b border-gray-100;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.corridorTabsWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.corridorTabs {
+  @apply flex gap-2 px-4 py-3;
+  width: max-content;
+}
+
+.cTab {
+  @apply relative flex flex-col items-center justify-center
+         rounded-2xl border-2 border-gray-200
+         font-body font-bold text-gray-400
+         transition-all active:scale-95 bg-white;
+  padding: 0.4rem 0.75rem;
+  min-width: 3.5rem;
+  white-space: nowrap;
+}
+
+.cTabNum {
+  font-size: 1.05rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.cTabLabel {
+  font-size: 0.58rem;
+  line-height: 1;
+  margin-top: 0.2rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.7;
+}
+
+.cTabActive {
+  @apply bg-nd-red border-nd-red text-white;
+}
+
+.cTabDot {
+  @apply absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-nd-orange border-2 border-white;
+}
+
+.cTabActive .cTabDot {
+  @apply bg-white border-nd-red;
+}
+
+/* ── Promos section — sem padding lateral, o scroll vai de ponta a ponta ── */
+.promoSection {
+  @apply pt-4;
+}
+
+.promoTitle {
+  @apply font-body font-extrabold text-gray-700 mb-2.5 px-4;
+  font-size: 0.9rem;
+}
+
+.promoScroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 1rem 0.75rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.promoScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Category pills ── */
+.categoryWrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categoryWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryPills {
+  @apply flex gap-2;
+  padding: 0 1rem 2px;
+  width: max-content;
+}
+
+.catPill {
+  @apply font-body text-sm text-gray-500
+         bg-white border border-gray-200 rounded-full
+         px-4 py-1.5 transition-all active:scale-95;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.catPillActive {
+  @apply text-white bg-nd-blue border-nd-blue;
+  box-shadow: 0 2px 6px rgba(0,75,135,0.25);
+}
+
+/* ── Grid header ── */
+.gridHeader {
+  @apply flex items-center justify-between px-4 mt-4 mb-2.5;
+}
+
+.sectionTitle {
+  @apply font-body font-extrabold text-gray-700;
+  font-size: 0.9rem;
+}
+
+.gridCount {
+  @apply font-body text-xs text-gray-400;
+}
+
+/* ── Product grid ── */
+.productGrid {
+  @apply grid grid-cols-2 gap-3 px-4;
+}
+
+/* ── Empty state ── */
+.empty {
+  @apply flex items-center justify-center py-16 px-8
+         text-gray-400 font-body text-sm text-center;
+}

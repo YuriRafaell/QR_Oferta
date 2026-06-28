@@ -1,0 +1,285 @@
+{
+  "name": "QR Ofertas · Campanha Email IA",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 1. GATILHO\nDisparado todos os dias às 9h.\nPode ser alterado para evento (novo cadastro, abandono de carrinho, etc.)",
+        "height": 100,
+        "width": 280,
+        "color": 5
+      },
+      "id": "note-01",
+      "name": "Nota: Gatilho",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -140]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24, "triggerAtHour": 9 }]
+        }
+      },
+      "id": "node-trigger",
+      "name": "Todo dia às 9h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [60, 0]
+    },
+    {
+      "parameters": {
+        "content": "## 2. BUSCA NO SUPABASE\nBusca todos os clientes cadastrados\nna tabela `profiles` + histórico de\ncupons usados da tabela `coupons`.",
+        "height": 120,
+        "width": 300,
+        "color": 4
+      },
+      "id": "note-02",
+      "name": "Nota: Supabase",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [280, -160]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "profiles",
+        "returnAll": true,
+        "filters": {},
+        "options": {
+          "select": "id,name,email,phone,created_at"
+        }
+      },
+      "id": "node-get-profiles",
+      "name": "Buscar Clientes",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [300, 0],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "node-loop",
+      "name": "Loop por Cliente",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [520, 0]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "coupons",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "customer_id",
+              "keyValue": "={{ $('Loop por Cliente').item.json.id }}"
+            }
+          ]
+        },
+        "options": {
+          "select": "product_name,product_category,discount_percent,price_paid,status,used_at",
+          "order": { "field": "used_at", "direction": "DESC" },
+          "limit": 10
+        }
+      },
+      "id": "node-get-history",
+      "name": "Buscar Histórico",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [740, 0],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const cliente = $('Loop por Cliente').item.json;\nconst historico = $('Buscar Histórico').all().map(i => i.json);\n\n// Calcular categorias favoritas\nconst categorias = {};\nhistorico.forEach(h => {\n  const cat = h.product_category || 'Geral';\n  categorias[cat] = (categorias[cat] || 0) + 1;\n});\n\nconst catFavoritas = Object.entries(categorias)\n  .sort((a, b) => b[1] - a[1])\n  .slice(0, 3)\n  .map(([cat]) => cat);\n\n// Calcular economia total\nconst economiaTotal = historico\n  .filter(h => h.status === 'used')\n  .reduce((acc, h) => {\n    const desc = (h.price_paid || 0) * (h.discount_percent || 0) / (100 - h.discount_percent);\n    return acc + desc;\n  }, 0);\n\n// Produtos recentes\nconst produtosRecentes = historico\n  .filter(h => h.status === 'used')\n  .slice(0, 3)\n  .map(h => h.product_name)\n  .join(', ');\n\n// Monta contexto\nconst contexto = {\n  nome: cliente.name || 'Cliente',\n  email: cliente.email,\n  categorias_favoritas: catFavoritas.length > 0 ? catFavoritas.join(', ') : 'Mercearia, Bebidas',\n  economia_total: economiaTotal.toFixed(2),\n  compras_recentes: produtosRecentes || 'nenhuma ainda',\n  total_cupons: historico.filter(h => h.status === 'used').length,\n  dias_desde_cadastro: Math.floor((Date.now() - new Date(cliente.created_at)) / 86400000),\n};\n\nreturn [{ json: contexto }];"
+      },
+      "id": "node-build-context",
+      "name": "Montar Contexto do Cliente",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [960, 0]
+    },
+    {
+      "parameters": {
+        "content": "## 3. INTELIGÊNCIA ARTIFICIAL\nO ChatGPT recebe o perfil completo do\ncliente (categorias favoritas, economia\nacumulada, histórico) e gera um email\n100% personalizado em pt-BR.\n\nRetorna JSON: { subject, body }",
+        "height": 140,
+        "width": 320,
+        "color": 2
+      },
+      "id": "note-03",
+      "name": "Nota: IA",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1160, -180]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "Você é o assistente de marketing do Supermercado Nordestão, especialista em comunicação personalizada e conversão. Escreva sempre em português brasileiro informal mas profissional."
+            },
+            {
+              "role": "user",
+              "content": "Crie um email promocional PERSONALIZADO para este cliente do nosso programa QR Ofertas:\n\nNome: {{ $json.nome }}\nCategorias favoritas: {{ $json.categorias_favoritas }}\nÚltimas compras: {{ $json.compras_recentes }}\nTotal economizado até hoje: R$ {{ $json.economia_total }}\nCupons utilizados: {{ $json.total_cupons }}\nCliente há {{ $json.dias_desde_cadastro }} dias\n\nDiretrizes:\n- Chame pelo nome, tom amigável e próximo\n- Destaque produtos das categorias que ele mais compra\n- Mencione a economia acumulada como conquista dele\n- Fale do Programa de Selos: a cada R$30 = 1 selo, produto patrocinado = +1 selo\n- Inclua uma chamada clara para abrir o app e ver as ofertas de hoje\n- Se tiver 0 cupons usados, incentive a primeira compra com desconto\n- Máximo 280 palavras\n\nResponda SOMENTE em JSON válido, sem markdown:\n{\"subject\": \"assunto aqui\", \"body\": \"corpo do email aqui com \\\\n para quebras de linha\"}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.75,
+          "maxTokens": 600
+        }
+      },
+      "id": "node-openai",
+      "name": "ChatGPT · Gerar Email",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.4,
+      "position": [1180, 0],
+      "credentials": {
+        "openAiApi": { "id": "openai-cred", "name": "OpenAI QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const resposta = $input.item.json.message.content;\nconst cliente = $('Montar Contexto do Cliente').item.json;\n\nlet parsed;\ntry {\n  // Remove possível markdown se o GPT ignorar a instrução\n  const limpa = resposta.replace(/```json|```/g, '').trim();\n  parsed = JSON.parse(limpa);\n} catch(e) {\n  // Fallback se o JSON vier malformado\n  parsed = {\n    subject: `${cliente.nome}, suas ofertas personalizadas de hoje chegaram!`,\n    body: resposta\n  };\n}\n\nreturn [{\n  json: {\n    email_destino: $('Loop por Cliente').item.json.email,\n    nome: cliente.nome,\n    customer_id: $('Loop por Cliente').item.json.id,\n    subject: parsed.subject,\n    body: parsed.body,\n    gerado_em: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-parse",
+      "name": "Parsear Resposta IA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 0]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email_destino }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "=<div style=\"font-family:Arial,sans-serif;max-width:600px;margin:0 auto;\">\n  <div style=\"background:#1B3A6B;padding:24px;text-align:center;border-radius:12px 12px 0 0;\">\n    <h1 style=\"color:white;margin:0;font-size:24px;\">QR Ofertas</h1>\n    <p style=\"color:rgba(255,255,255,0.7);margin:4px 0 0;\">Supermercado Nordestão</p>\n  </div>\n  <div style=\"background:#ffffff;padding:32px;\">\n    <p style=\"color:#1B3A6B;font-size:16px;line-height:1.6;white-space:pre-line;\">{{ $json.body }}</p>\n    <div style=\"text-align:center;margin:32px 0;\">\n      <a href=\"https://qrofertas.site\" style=\"background:#C8102E;color:white;padding:14px 32px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:16px;\">Ver minhas ofertas →</a>\n    </div>\n  </div>\n  <div style=\"background:#f5f5f5;padding:16px;text-align:center;border-radius:0 0 12px 12px;\">\n    <p style=\"color:#999;font-size:12px;margin:0;\">Programa de Selos · A cada R$30 em compras você ganha 1 selo · qrofertas.site</p>\n  </div>\n</div>",
+        "options": {
+          "replyTo": "noreply@nordestao.com.br",
+          "appendAttribution": false
+        }
+      },
+      "id": "node-gmail",
+      "name": "Gmail · Enviar Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1620, 0],
+      "credentials": {
+        "gmailOAuth2": { "id": "gmail-cred", "name": "Gmail Nordestão" }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 4. SALVAR + FECHAR LOOP\nRegistra cada email enviado no\nSupabase (tabela `email_campaigns`).\n\nO Agente de ML (workflow 03) vai\nler essa tabela para aprender quais\nmensagens geram mais conversão.",
+        "height": 140,
+        "width": 320,
+        "color": 7
+      },
+      "id": "note-04",
+      "name": "Nota: Salvar",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1820, -180]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "tableId": "email_campaigns",
+        "fieldsUi": {
+          "fieldValues": [
+            { "fieldId": "customer_id", "fieldValue": "={{ $('Parsear Resposta IA').item.json.customer_id }}" },
+            { "fieldId": "email_destino", "fieldValue": "={{ $('Parsear Resposta IA').item.json.email_destino }}" },
+            { "fieldId": "subject", "fieldValue": "={{ $('Parsear Resposta IA').item.json.subject }}" },
+            { "fieldId": "body", "fieldValue": "={{ $('Parsear Resposta IA').item.json.body }}" },
+            { "fieldId": "status", "fieldValue": "sent" },
+            { "fieldId": "sent_at", "fieldValue": "={{ new Date().toISOString() }}" },
+            { "fieldId": "open_count", "fieldValue": "=0" },
+            { "fieldId": "converted", "fieldValue": "=false" }
+          ]
+        }
+      },
+      "id": "node-save-campaign",
+      "name": "Salvar Campanha no Supabase",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [1840, 0],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "id": "node-wait",
+      "name": "Aguardar 2s (rate limit)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [2060, 0],
+      "webhookId": "wait-id-01"
+    }
+  ],
+  "connections": {
+    "Todo dia às 9h": {
+      "main": [[{ "node": "Buscar Clientes", "type": "main", "index": 0 }]]
+    },
+    "Buscar Clientes": {
+      "main": [[{ "node": "Loop por Cliente", "type": "main", "index": 0 }]]
+    },
+    "Loop por Cliente": {
+      "main": [
+        [{ "node": "Buscar Histórico", "type": "main", "index": 0 }],
+        []
+      ]
+    },
+    "Buscar Histórico": {
+      "main": [[{ "node": "Montar Contexto do Cliente", "type": "main", "index": 0 }]]
+    },
+    "Montar Contexto do Cliente": {
+      "main": [[{ "node": "ChatGPT · Gerar Email", "type": "main", "index": 0 }]]
+    },
+    "ChatGPT · Gerar Email": {
+      "main": [[{ "node": "Parsear Resposta IA", "type": "main", "index": 0 }]]
+    },
+    "Parsear Resposta IA": {
+      "main": [[{ "node": "Gmail · Enviar Email", "type": "main", "index": 0 }]]
+    },
+    "Gmail · Enviar Email": {
+      "main": [[{ "node": "Salvar Campanha no Supabase", "type": "main", "index": 0 }]]
+    },
+    "Salvar Campanha no Supabase": {
+      "main": [[{ "node": "Aguardar 2s (rate limit)", "type": "main", "index": 0 }]]
+    },
+    "Aguardar 2s (rate limit)": {
+      "main": [[{ "node": "Loop por Cliente", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567891",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "qrofertas-nordestao"
+  },
+  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "tags": [{ "createdAt": "2026-06-28", "updatedAt": "2026-06-28", "id": "1", "name": "QR Ofertas" }]
+}

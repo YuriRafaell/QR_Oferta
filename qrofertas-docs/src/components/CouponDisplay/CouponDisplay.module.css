@@ -1,0 +1,104 @@
+.ticket {
+  @apply bg-white border-2 border-nd-blue rounded-3xl overflow-hidden;
+  animation: stamp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes stamp {
+  from { opacity: 0; transform: scale(0.85) rotate(-2deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* ── Header ── */
+.header {
+  @apply bg-nd-blue px-5 py-5 text-center;
+}
+
+.headerTitle {
+  @apply font-display text-white tracking-widest leading-none;
+  font-size: 1.5rem;
+}
+
+.headerSub {
+  @apply font-body text-xs font-extrabold text-nd-orange uppercase tracking-[0.2em] mt-1;
+}
+
+/* ── Código ── */
+.codeSection {
+  @apply flex flex-col items-center py-6 px-4 gap-3;
+}
+
+.codeRow {
+  @apply flex gap-2;
+}
+
+.codeChar {
+  @apply flex items-center justify-center
+         rounded-xl
+         font-display text-nd-blue
+         bg-gray-50 border-2 border-nd-blue/20;
+  width: clamp(2rem, 10vw, 2.75rem);
+  height: clamp(2.5rem, 12vw, 3.5rem);
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+}
+
+.copyBtn {
+  @apply font-body text-xs font-bold text-nd-red border border-nd-red
+         rounded-xl px-5 py-1.5 active:bg-nd-red active:text-white transition-colors;
+}
+
+/* ── Separador ── */
+.perforated {
+  @apply flex items-center gap-1 px-4;
+}
+
+.hole {
+  @apply w-5 h-5 bg-gray-100 rounded-full flex-shrink-0;
+  margin-left: -28px;
+}
+
+.holeRight {
+  @apply w-5 h-5 bg-gray-100 rounded-full flex-shrink-0;
+  margin-right: -28px;
+}
+
+.dashedLine {
+  @apply flex-1 border-t-2 border-dashed border-gray-200;
+}
+
+/* ── Produto ── */
+.productRow {
+  @apply flex items-center gap-3 px-5 py-4;
+}
+
+.productEmoji {
+  @apply text-3xl leading-none flex-shrink-0;
+}
+
+.productInfo {
+  @apply flex-1;
+}
+
+.productName {
+  @apply font-body text-sm font-bold text-gray-700 leading-tight;
+}
+
+.productPricing {
+  @apply flex items-baseline gap-2 mt-0.5;
+}
+
+.priceFinal {
+  @apply font-display text-nd-red leading-none;
+  font-size: 1.3rem;
+}
+
+.priceOriginal {
+  @apply font-body text-xs text-gray-400 line-through;
+}
+
+.discountBadge {
+  @apply text-xs font-body font-extrabold text-white bg-nd-red px-2 py-0.5 rounded-full;
+}
+
+.footer {
+  @apply text-center font-body text-xs text-gray-400 pb-4;
+}

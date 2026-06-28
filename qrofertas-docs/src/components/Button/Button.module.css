@@ -1,0 +1,21 @@
+.primary {
+  @apply w-full bg-nd-red text-white font-body font-black text-lg py-5 rounded-2xl
+         flex items-center justify-between px-6
+         transition-transform active:scale-95 shadow-sm;
+}
+
+.secondary {
+  @apply w-full bg-white border-2 border-nd-blue text-nd-blue font-body font-bold text-base py-5 rounded-2xl
+         flex items-center justify-between px-6
+         transition-transform active:scale-95;
+}
+
+.ghost {
+  @apply font-body text-xs text-gray-400 uppercase tracking-wider
+         flex items-center gap-2 active:opacity-60;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  @apply opacity-30 pointer-events-none;
+}

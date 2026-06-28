@@ -1,0 +1,153 @@
+.page {
+  @apply min-h-screen bg-white flex flex-col pb-8;
+}
+
+.back {
+  @apply mx-5 mt-8 mb-2 text-gray-400 text-sm font-body self-start;
+}
+
+/* ── Hero ── */
+
+.hero {
+  @apply flex flex-col items-center px-5 pt-4 pb-6;
+}
+
+.emojiWrap {
+  @apply w-36 h-36 rounded-3xl bg-gray-50 border border-gray-100
+         flex items-center justify-center mb-4 shadow-sm;
+}
+
+.emoji {
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.corridorBadge {
+  @apply font-body text-xs font-extrabold uppercase tracking-widest
+         text-nd-red bg-red-50 border border-nd-red/30
+         px-3 py-1 rounded-full mb-2;
+}
+
+.sponsoredBadge {
+  @apply font-body text-xs font-bold
+         text-amber-700 bg-amber-50 border border-amber-200
+         px-3 py-1 rounded-full mb-3;
+}
+
+.name {
+  @apply font-display text-nd-blue text-center leading-none mb-1;
+  font-size: clamp(1.8rem, 9vw, 2.8rem);
+}
+
+.category {
+  @apply font-body text-gray-400 text-sm;
+}
+
+/* ── Preço ── */
+
+.pricing {
+  @apply mx-5 px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl mb-5;
+}
+
+.priceRow {
+  @apply flex items-center gap-3;
+}
+
+.priceFinal {
+  @apply font-display text-nd-red leading-none;
+  font-size: 2.4rem;
+}
+
+.priceFull {
+  @apply font-display text-nd-blue leading-none;
+  font-size: 2.4rem;
+}
+
+.discountBadge {
+  @apply font-body font-black text-white bg-nd-red
+         text-sm px-3 py-1 rounded-full;
+}
+
+.priceOld {
+  @apply font-body text-gray-400 text-sm line-through block mt-1;
+}
+
+/* ── Como chegar ── */
+
+.route {
+  @apply mx-5 border border-gray-200 rounded-2xl p-5 mb-5;
+}
+
+.routeTitle {
+  @apply font-body text-xs text-gray-400 font-extrabold uppercase tracking-widest mb-4;
+}
+
+.routeSteps {
+  @apply space-y-1 mb-4;
+}
+
+.routeStep {
+  @apply flex items-center gap-3;
+}
+
+.routeDot {
+  @apply w-3 h-3 rounded-full flex-shrink-0;
+}
+
+.dotBlue {
+  background: #004B87;
+}
+
+.dotRed {
+  background: #C8102E;
+}
+
+.routeStepLabel {
+  @apply font-body text-xs text-gray-400;
+}
+
+.routeStepValue {
+  @apply font-body text-nd-blue font-bold text-base;
+}
+
+.routeArrow {
+  @apply flex items-center gap-3 pl-1.5 py-1;
+}
+
+.routeLine {
+  @apply w-0 border-l-2 border-dashed border-gray-300 h-6 ml-[2px];
+}
+
+.routeStepNote {
+  @apply font-body text-xs text-gray-400 italic;
+}
+
+.mapBtn {
+  @apply w-full font-body font-bold text-nd-blue text-sm
+         border-2 border-nd-blue/30 rounded-xl py-3
+         active:scale-95 transition-transform;
+}
+
+/* ── Actions ── */
+
+.actions {
+  @apply mx-5 space-y-2;
+}
+
+.addCartBtn {
+  @apply w-full border-2 border-nd-red text-nd-red font-body font-black text-base py-4 rounded-2xl
+         active:scale-95 transition-all;
+}
+
+.addCartBtnDone {
+  @apply border-nd-blue text-nd-blue bg-nd-blue/5;
+}
+
+.couponBtn {
+  @apply w-full bg-nd-red text-white font-body font-black text-base py-4 rounded-2xl
+         active:scale-95 transition-transform;
+}
+
+.loginHint {
+  @apply text-center font-body text-xs text-gray-400;
+}

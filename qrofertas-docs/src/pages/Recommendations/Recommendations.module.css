@@ -1,0 +1,98 @@
+.page {
+  @apply min-h-screen bg-gray-50;
+  padding-bottom: 5rem;
+}
+
+/* ── Top bar ── */
+.topBar {
+  @apply bg-white flex items-center px-4 py-3.5 gap-3;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.back {
+  @apply text-gray-400 flex-shrink-0 active:text-nd-blue transition-colors;
+}
+
+.topCenter {
+  @apply flex-1 text-center;
+}
+
+.storeName {
+  @apply font-body text-xs text-gray-400;
+}
+
+.searchTitle {
+  @apply font-display text-nd-blue leading-none;
+  font-size: 1.1rem;
+  margin-top: 0.1rem;
+}
+
+.topRight {
+  @apply w-5 flex-shrink-0;
+}
+
+/* ── Tabs ── */
+.tabsWrap {
+  @apply bg-white border-b border-gray-100 flex;
+}
+
+.tab {
+  @apply flex-1 flex items-center justify-center gap-1.5
+         font-body text-sm text-gray-400 py-3
+         border-b-2 border-transparent
+         transition-all;
+}
+
+.tabActive {
+  @apply text-nd-red border-nd-red font-bold;
+}
+
+.tabCount {
+  @apply font-body text-xs px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500;
+}
+
+.tabActive .tabCount {
+  @apply bg-nd-red/10 text-nd-red;
+}
+
+/* ── Promo scroll — vai de ponta a ponta ── */
+.promoSection {
+  @apply pt-4;
+}
+
+.promoScroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 1rem 0.75rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.promoScroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Grid ── */
+.gridHeader {
+  @apply flex items-center justify-between px-4 mt-4 mb-2.5;
+}
+
+.gridLabel {
+  @apply font-body font-extrabold text-gray-700;
+  font-size: 0.9rem;
+}
+
+.gridCount {
+  @apply font-body text-xs text-gray-400;
+}
+
+.productGrid {
+  @apply grid grid-cols-2 gap-3 px-4;
+}
+
+/* ── Empty ── */
+.empty {
+  @apply flex flex-col items-center justify-center py-16 px-8
+         text-gray-400 font-body text-sm text-center gap-1;
+}

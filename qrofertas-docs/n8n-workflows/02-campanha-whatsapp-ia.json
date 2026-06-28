@@ -1,0 +1,284 @@
+{
+  "name": "QR Ofertas · Campanha WhatsApp IA",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## CAMPANHA WHATSAPP IA\n\nFluxo idêntico ao de email, mas a\nmensagem é otimizada para WhatsApp:\ncurta, direta, com emoji e link.\n\nUsa Evolution API (popular no Brasil)\npara envio via WhatsApp Business.\n\n**Credencial necessária:**\nURL + API Key da sua instância Evolution.",
+        "height": 180,
+        "width": 340,
+        "color": 3
+      },
+      "id": "note-wpp-intro",
+      "name": "Nota: Intro WPP",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -220]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24, "triggerAtHour": 10 }]
+        }
+      },
+      "id": "node-wpp-trigger",
+      "name": "Todo dia às 10h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [60, 0]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "profiles",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            { "keyName": "phone", "keyValue": "=not.is.null" }
+          ]
+        },
+        "options": {
+          "select": "id,name,email,phone,created_at"
+        }
+      },
+      "id": "node-wpp-profiles",
+      "name": "Clientes com WhatsApp",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [280, 0],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "node-wpp-loop",
+      "name": "Loop por Cliente",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [500, 0]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "coupons",
+        "returnAll": false,
+        "filters": {
+          "conditions": [
+            { "keyName": "customer_id", "keyValue": "={{ $('Loop por Cliente').item.json.id }}" }
+          ]
+        },
+        "options": {
+          "select": "product_name,product_category,discount_percent,status",
+          "order": { "field": "generated_at", "direction": "DESC" },
+          "limit": 5
+        }
+      },
+      "id": "node-wpp-history",
+      "name": "Histórico de Cupons",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [720, 0],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const cliente = $('Loop por Cliente').item.json;\nconst historico = $('Histórico de Cupons').all().map(i => i.json);\n\n// Categoria mais frequente\nconst cats = {};\nhistorico.forEach(h => { cats[h.product_category] = (cats[h.product_category] || 0) + 1; });\nconst catTop = Object.entries(cats).sort((a,b) => b[1]-a[1])[0]?.[0] || 'seus favoritos';\n\n// Formatar telefone para Evolution API (somente dígitos, com código do país)\nlet fone = (cliente.phone || '').replace(/\\D/g, '');\nif (fone.length === 11) fone = '55' + fone; // adiciona DDI Brasil\nif (fone.length === 10) fone = '550' + fone;\n\nreturn [{\n  json: {\n    nome: (cliente.name || 'Cliente').split(' ')[0],\n    telefone: fone,\n    customer_id: cliente.id,\n    categoria_top: catTop,\n    total_cupons: historico.filter(h => h.status === 'used').length\n  }\n}];"
+      },
+      "id": "node-wpp-context",
+      "name": "Preparar Dados WPP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 0]
+    },
+    {
+      "parameters": {
+        "content": "## GERAÇÃO COM GPT\nPrompt otimizado para WhatsApp:\n- Máximo 160 caracteres\n- Emoji estratégico\n- Sem HTML\n- Link direto para o app\n- Tom direto e urgente",
+        "height": 140,
+        "width": 280,
+        "color": 2
+      },
+      "id": "note-wpp-gpt",
+      "name": "Nota: GPT WPP",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1140, -180]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "Você escreve mensagens de WhatsApp curtas e eficazes para o Supermercado Nordestão. Tom amigável, urgente, com emoji. Sempre em pt-BR."
+            },
+            {
+              "role": "user",
+              "content": "Crie uma mensagem WhatsApp CURTA (máx 200 caracteres sem o link) para:\n\nNome: {{ $json.nome }}\nCategoria favorita: {{ $json.categoria_top }}\nCupons usados: {{ $json.total_cupons }}\n\nRegras:\n- Comece com emoji relevante\n- Chame pelo nome\n- Mencione a categoria favorita\n- Crie senso de urgência (hoje, agora, só hoje)\n- Termine com \"Ver ofertas 👉\"\n- NÃO inclua o link (será adicionado automaticamente)\n\nResponda APENAS com o texto da mensagem, sem aspas, sem explicação."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.8,
+          "maxTokens": 150
+        }
+      },
+      "id": "node-wpp-gpt",
+      "name": "ChatGPT · Gerar Mensagem",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.4,
+      "position": [1160, 0],
+      "credentials": {
+        "openAiApi": { "id": "openai-cred", "name": "OpenAI QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const gpt = $input.item.json.message.content.trim();\nconst ctx = $('Preparar Dados WPP').item.json;\n\nconst mensagem = `${gpt}\\nhttps://qrofertas.site`;\n\nreturn [{\n  json: {\n    telefone: ctx.telefone,\n    customer_id: ctx.customer_id,\n    mensagem,\n    gerado_em: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-wpp-build",
+      "name": "Montar Mensagem Final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 0]
+    },
+    {
+      "parameters": {
+        "content": "## EVOLUTION API\nAPI de WhatsApp Business mais usada\nem startups brasileiras.\n\nSubstitua a URL base pela URL da\nsua instância Evolution API.\n\nAlternativas: Twilio, Z-API, UltraMsg",
+        "height": 160,
+        "width": 300,
+        "color": 6
+      },
+      "id": "note-wpp-evolution",
+      "name": "Nota: Evolution API",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1580, -200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://SEU-SERVIDOR-EVOLUTION.com/message/sendText/nordestao",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "number", "value": "={{ $json.telefone }}" },
+            { "name": "text", "value": "={{ $json.mensagem }}" },
+            { "name": "delay", "value": "1200" }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-wpp-send",
+      "name": "Evolution API · Enviar WPP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1600, 0],
+      "credentials": {
+        "httpHeaderAuth": { "id": "evolution-cred", "name": "Evolution API Key" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "tableId": "whatsapp_campaigns",
+        "fieldsUi": {
+          "fieldValues": [
+            { "fieldId": "customer_id", "fieldValue": "={{ $('Montar Mensagem Final').item.json.customer_id }}" },
+            { "fieldId": "telefone", "fieldValue": "={{ $('Montar Mensagem Final').item.json.telefone }}" },
+            { "fieldId": "mensagem", "fieldValue": "={{ $('Montar Mensagem Final').item.json.mensagem }}" },
+            { "fieldId": "status", "fieldValue": "sent" },
+            { "fieldId": "sent_at", "fieldValue": "={{ new Date().toISOString() }}" },
+            { "fieldId": "responded", "fieldValue": "=false" }
+          ]
+        }
+      },
+      "id": "node-wpp-save",
+      "name": "Salvar no Supabase",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [1820, 0],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "seconds"
+      },
+      "id": "node-wpp-wait",
+      "name": "Aguardar 3s (anti-spam)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [2040, 0],
+      "webhookId": "wait-id-wpp"
+    }
+  ],
+  "connections": {
+    "Todo dia às 10h": {
+      "main": [[{ "node": "Clientes com WhatsApp", "type": "main", "index": 0 }]]
+    },
+    "Clientes com WhatsApp": {
+      "main": [[{ "node": "Loop por Cliente", "type": "main", "index": 0 }]]
+    },
+    "Loop por Cliente": {
+      "main": [
+        [{ "node": "Histórico de Cupons", "type": "main", "index": 0 }],
+        []
+      ]
+    },
+    "Histórico de Cupons": {
+      "main": [[{ "node": "Preparar Dados WPP", "type": "main", "index": 0 }]]
+    },
+    "Preparar Dados WPP": {
+      "main": [[{ "node": "ChatGPT · Gerar Mensagem", "type": "main", "index": 0 }]]
+    },
+    "ChatGPT · Gerar Mensagem": {
+      "main": [[{ "node": "Montar Mensagem Final", "type": "main", "index": 0 }]]
+    },
+    "Montar Mensagem Final": {
+      "main": [[{ "node": "Evolution API · Enviar WPP", "type": "main", "index": 0 }]]
+    },
+    "Evolution API · Enviar WPP": {
+      "main": [[{ "node": "Salvar no Supabase", "type": "main", "index": 0 }]]
+    },
+    "Salvar no Supabase": {
+      "main": [[{ "node": "Aguardar 3s (anti-spam)", "type": "main", "index": 0 }]]
+    },
+    "Aguardar 3s (anti-spam)": {
+      "main": [[{ "node": "Loop por Cliente", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "qrofertas-nordestao"
+  },
+  "id": "b2c3d4e5-f6a7-8901-bcde-f12345678900",
+  "tags": [{ "createdAt": "2026-06-28", "updatedAt": "2026-06-28", "id": "1", "name": "QR Ofertas" }]
+}

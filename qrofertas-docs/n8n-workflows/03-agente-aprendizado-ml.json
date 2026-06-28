@@ -1,0 +1,348 @@
+{
+  "name": "QR Ofertas · Agente de Aprendizado (ML)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# AGENTE DE APRENDIZADO CONTÍNUO\n## Machine Learning sem infraestrutura complexa\n\nEsse agente roda toda **segunda-feira às 8h** e:\n1. Coleta dados de campanhas enviadas (email + WPP)\n2. Cruza com cupons usados (conversão real)\n3. Analisa padrões com GPT-4o\n4. Salva insights no Supabase\n5. Melhora automaticamente as próximas campanhas\n\n**Isso é ML na prática:** o sistema aprende\nquais mensagens, categorias e horários\nconvertem mais — e ajusta sozinho.",
+        "height": 240,
+        "width": 400,
+        "color": 2
+      },
+      "id": "note-ml-intro",
+      "name": "Nota: O que é esse agente",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -280]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [1],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "node-ml-trigger",
+      "name": "Toda segunda às 8h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [60, 0]
+    },
+    {
+      "parameters": {
+        "content": "## COLETA DE DADOS\nBusca 3 fontes de dados em paralelo:\n- Campanhas de email enviadas na semana\n- Mensagens WhatsApp enviadas na semana\n- Cupons convertidos na semana\n\nTudo será cruzado pelo GPT para\nidentificar padrões de conversão.",
+        "height": 160,
+        "width": 300,
+        "color": 4
+      },
+      "id": "note-ml-collect",
+      "name": "Nota: Coleta Paralela",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [280, -220]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "email_campaigns",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sent_at",
+              "keyValue": "=gte.{{ new Date(Date.now() - 7*24*60*60*1000).toISOString() }}"
+            }
+          ]
+        },
+        "options": {
+          "select": "customer_id,subject,body,sent_at,open_count,converted"
+        }
+      },
+      "id": "node-ml-emails",
+      "name": "Campanhas Email (7 dias)",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [300, -60],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "whatsapp_campaigns",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "sent_at",
+              "keyValue": "=gte.{{ new Date(Date.now() - 7*24*60*60*1000).toISOString() }}"
+            }
+          ]
+        },
+        "options": {
+          "select": "customer_id,mensagem,sent_at,responded"
+        }
+      },
+      "id": "node-ml-wpp",
+      "name": "Campanhas WPP (7 dias)",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [300, 60],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "coupons",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "used_at",
+              "keyValue": "=gte.{{ new Date(Date.now() - 7*24*60*60*1000).toISOString() }}"
+            }
+          ]
+        },
+        "options": {
+          "select": "customer_id,product_name,product_category,discount_percent,price_paid,used_at"
+        }
+      },
+      "id": "node-ml-coupons",
+      "name": "Cupons Convertidos (7 dias)",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [300, 180],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "events",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "created_at",
+              "keyValue": "=gte.{{ new Date(Date.now() - 7*24*60*60*1000).toISOString() }}"
+            }
+          ]
+        },
+        "options": {
+          "select": "event_type,product_name,category,corredor,customer_id,created_at",
+          "limit": 500
+        }
+      },
+      "id": "node-ml-events",
+      "name": "Eventos de Comportamento (7 dias)",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [300, 300],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 4
+      },
+      "id": "node-ml-merge",
+      "name": "Consolidar Dados",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [560, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Consolidar todos os dados coletados\nconst emails  = $('Campanhas Email (7 dias)').all().map(i => i.json);\nconst wpps    = $('Campanhas WPP (7 dias)').all().map(i => i.json);\nconst cupons  = $('Cupons Convertidos (7 dias)').all().map(i => i.json);\nconst eventos = $('Eventos de Comportamento (7 dias)').all().map(i => i.json);\n\n// Métricas de email\nconst emailMetrics = {\n  total_enviados: emails.length,\n  total_abertos: emails.filter(e => e.open_count > 0).length,\n  taxa_abertura: emails.length > 0\n    ? ((emails.filter(e => e.open_count > 0).length / emails.length) * 100).toFixed(1) + '%'\n    : '0%',\n  total_convertidos: emails.filter(e => e.converted).length,\n  taxa_conversao: emails.length > 0\n    ? ((emails.filter(e => e.converted).length / emails.length) * 100).toFixed(1) + '%'\n    : '0%',\n  assuntos_que_mais_abriram: emails\n    .filter(e => e.open_count > 0)\n    .sort((a,b) => b.open_count - a.open_count)\n    .slice(0,3)\n    .map(e => e.subject)\n};\n\n// Métricas de WPP\nconst wppMetrics = {\n  total_enviados: wpps.length,\n  total_respondidos: wpps.filter(w => w.responded).length,\n  taxa_resposta: wpps.length > 0\n    ? ((wpps.filter(w => w.responded).length / wpps.length) * 100).toFixed(1) + '%'\n    : '0%'\n};\n\n// Análise de categorias convertidas\nconst cats = {};\ncupons.forEach(c => {\n  const cat = c.product_category || 'outros';\n  if (!cats[cat]) cats[cat] = { count: 0, revenue: 0, avg_discount: 0, discounts: [] };\n  cats[cat].count++;\n  cats[cat].revenue += Number(c.price_paid || 0);\n  cats[cat].discounts.push(Number(c.discount_percent || 0));\n});\nObject.keys(cats).forEach(cat => {\n  const d = cats[cat].discounts;\n  cats[cat].avg_discount = d.length > 0\n    ? (d.reduce((a,b) => a+b, 0) / d.length).toFixed(1) + '%'\n    : '0%';\n  delete cats[cat].discounts;\n});\n\n// Top categorias por views\nconst views = {};\neventos.filter(e => e.event_type === 'product_view').forEach(e => {\n  const cat = e.category || 'outros';\n  views[cat] = (views[cat] || 0) + 1;\n});\n\n// Funil: views → cupons (taxa de conversão real)\nconst funilPorCategoria = {};\nObject.keys(views).forEach(cat => {\n  const v = views[cat];\n  const c = (cats[cat]?.count || 0);\n  funilPorCategoria[cat] = {\n    visualizacoes: v,\n    cupons_gerados: c,\n    taxa_conversao: v > 0 ? ((c/v)*100).toFixed(1) + '%' : '0%'\n  };\n});\n\n// Horários de maior atividade\nconst horas = {};\neventos.forEach(e => {\n  const hora = new Date(e.created_at).getHours();\n  horas[hora] = (horas[hora] || 0) + 1;\n});\nconst melhorHorario = Object.entries(horas)\n  .sort((a,b) => b[1]-a[1])\n  .slice(0,3)\n  .map(([h, count]) => `${h}h (${count} ações)`);\n\nconst relatorio = {\n  periodo: `${new Date(Date.now() - 7*24*60*60*1000).toLocaleDateString('pt-BR')} a ${new Date().toLocaleDateString('pt-BR')}`,\n  email_metrics: emailMetrics,\n  wpp_metrics: wppMetrics,\n  categorias_convertidas: cats,\n  funil_por_categoria: funilPorCategoria,\n  melhores_horarios_de_acao: melhorHorario,\n  total_scans_qr: eventos.filter(e => e.event_type === 'qr_scan').length,\n  total_product_views: eventos.filter(e => e.event_type === 'product_view').length,\n  total_cupons_gerados: eventos.filter(e => e.event_type === 'coupon_generated').length,\n  total_cupons_usados: cupons.length\n};\n\nreturn [{ json: { relatorio, relatorio_json: JSON.stringify(relatorio, null, 2) } }];"
+      },
+      "id": "node-ml-compile",
+      "name": "Compilar Relatório Semanal",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [780, 120]
+    },
+    {
+      "parameters": {
+        "content": "## ANÁLISE COM IA (GPT-4o)\nAqui está o coração do Machine Learning:\n\nO GPT-4o recebe os dados consolidados\nda semana e age como um cientista de dados,\ngerando insights acionáveis:\n\n- Quais categorias converter mais?\n- Qual desconto ideal por segmento?\n- Que mensagem performa melhor?\n- Quando enviar para cada cliente?\n- Quais clientes estão em risco de churn?\n\n**Os insights são salvos no Supabase e\nusados nos próximos workflows de campanha.**",
+        "height": 240,
+        "width": 360,
+        "color": 2
+      },
+      "id": "note-ml-gpt",
+      "name": "Nota: GPT Análise",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1000, -280]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "Você é um cientista de dados especializado em varejo e marketing digital. Sua função é analisar dados de campanhas do Supermercado Nordestão e gerar insights acionáveis que melhorem as próximas campanhas. Seja específico, baseado em dados e orientado a resultados."
+            },
+            {
+              "role": "user",
+              "content": "Analise os dados desta semana do programa QR Ofertas e gere insights para melhorar as campanhas:\n\n```json\n{{ $json.relatorio_json }}\n```\n\nCom base nesses dados, responda em JSON com a seguinte estrutura (valores em pt-BR):\n\n{\n  \"resumo_executivo\": \"2-3 frases sobre a performance da semana\",\n  \"insights\": [\n    {\"titulo\": \"...\", \"descricao\": \"...\", \"impacto\": \"alto|medio|baixo\", \"acao_recomendada\": \"...\"}\n  ],\n  \"ajustes_de_desconto\": {\n    \"NomeDaCategoria\": {\"desconto_atual\": \"X%\", \"desconto_recomendado\": \"Y%\", \"justificativa\": \"...\"}\n  },\n  \"segmentos_identificados\": [\n    {\"nome\": \"...\", \"caracteristica\": \"...\", \"estrategia\": \"...\", \"tamanho_estimado\": \"X clientes\"}\n  ],\n  \"melhor_horario_envio\": {\"email\": \"HH:MM\", \"whatsapp\": \"HH:MM\", \"justificativa\": \"...\"},\n  \"proxima_campanha\": {\n    \"tema\": \"...\",\n    \"produtos_destaque\": [\"...\"],\n    \"desconto_sugerido\": \"...\",\n    \"mensagem_email_sugerida\": \"...\",\n    \"mensagem_wpp_sugerida\": \"...\"\n  },\n  \"alertas\": [\"...\"],\n  \"score_desempenho_semana\": 85\n}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.4,
+          "maxTokens": 2000
+        }
+      },
+      "id": "node-ml-gpt",
+      "name": "GPT-4o · Análise e Insights",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.4,
+      "position": [1020, 120],
+      "credentials": {
+        "openAiApi": { "id": "openai-cred", "name": "OpenAI QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const resposta = $input.item.json.message.content;\nconst relatorio = $('Compilar Relatório Semanal').item.json.relatorio;\n\nlet insights;\ntry {\n  const limpa = resposta.replace(/```json|```/g, '').trim();\n  insights = JSON.parse(limpa);\n} catch(e) {\n  insights = { resumo_executivo: resposta, insights: [], score_desempenho_semana: 0 };\n}\n\nconst agora = new Date().toISOString();\nconst semana = new Date().toLocaleDateString('pt-BR', { year: 'numeric', month: '2-digit', day: '2-digit' });\n\nreturn [{\n  json: {\n    insights,\n    relatorio,\n    semana,\n    gerado_em: agora,\n    score: insights.score_desempenho_semana || 0,\n    resumo: insights.resumo_executivo || '',\n    proxima_campanha: insights.proxima_campanha || {}\n  }\n}];"
+      },
+      "id": "node-ml-parse",
+      "name": "Parsear Insights IA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1240, 120]
+    },
+    {
+      "parameters": {
+        "content": "## SALVAR + RETROALIMENTAR\nOs insights ficam no Supabase na tabela\n`ml_insights`. Os próximos workflows de\ncampanha consultam essa tabela para:\n\n- Saber qual desconto usar por categoria\n- Que horário enviar\n- Qual tema usar na campanha\n- Quais clientes priorizar\n\n**O ciclo se fecha: dados → IA → insights\n→ campanha → dados → IA → (loop)**",
+        "height": 200,
+        "width": 340,
+        "color": 7
+      },
+      "id": "note-ml-save",
+      "name": "Nota: Ciclo de Aprendizado",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1460, -240]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "tableId": "ml_insights",
+        "fieldsUi": {
+          "fieldValues": [
+            { "fieldId": "semana_referencia", "fieldValue": "={{ $json.semana }}" },
+            { "fieldId": "score_desempenho", "fieldValue": "={{ $json.score }}" },
+            { "fieldId": "resumo_executivo", "fieldValue": "={{ $json.resumo }}" },
+            { "fieldId": "insights_json", "fieldValue": "={{ JSON.stringify($json.insights) }}" },
+            { "fieldId": "relatorio_json", "fieldValue": "={{ JSON.stringify($json.relatorio) }}" },
+            { "fieldId": "proxima_campanha_json", "fieldValue": "={{ JSON.stringify($json.proxima_campanha) }}" },
+            { "fieldId": "gerado_em", "fieldValue": "={{ $json.gerado_em }}" }
+          ]
+        }
+      },
+      "id": "node-ml-save",
+      "name": "Salvar Insights no Supabase",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [1480, 120],
+      "credentials": {
+        "supabaseApi": { "id": "supabase-cred", "name": "Supabase QR Ofertas" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $('Parsear Insights IA').item.json;\nconst ins = d.insights;\nconst r = d.relatorio;\n\nconst listaInsights = (ins.insights || []).slice(0,5)\n  .map((i, idx) => `<tr style=\"background:${idx%2===0?'#f9f9f9':'white'}\">\n    <td style=\"padding:8px 12px;font-weight:bold;color:#1B3A6B;\">${i.titulo}</td>\n    <td style=\"padding:8px 12px;font-size:13px;\">${i.descricao}</td>\n    <td style=\"padding:8px 12px;text-align:center;\"><span style=\"background:${i.impacto==='alto'?'#C8102E':i.impacto==='medio'?'#F47920':'#16a34a'};color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:bold;\">${(i.impacto||'').toUpperCase()}</span></td>\n    <td style=\"padding:8px 12px;font-size:13px;color:#555;\">${i.acao_recomendada}</td>\n  </tr>`).join('');\n\nconst html = `\n<div style=\"font-family:Arial,sans-serif;max-width:800px;margin:0 auto;\">\n  <div style=\"background:#1B3A6B;padding:28px;text-align:center;border-radius:12px 12px 0 0;\">\n    <h1 style=\"color:white;margin:0;font-size:26px;\">QR Ofertas · Relatório ML</h1>\n    <p style=\"color:rgba(255,255,255,0.7);margin:6px 0 0;font-size:14px;\">Semana de ${d.semana}</p>\n  </div>\n  \n  <div style=\"background:white;padding:24px;\">\n    \n    <!-- Score -->\n    <div style=\"background:#f0f4ff;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;\">\n      <p style=\"color:#1B3A6B;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin:0 0 6px;\">Score da Semana</p>\n      <p style=\"font-size:52px;font-weight:900;color:${d.score>=70?'#16a34a':d.score>=50?'#F47920':'#C8102E'};margin:0;line-height:1;\">${d.score}<span style=\"font-size:24px;\">/100</span></p>\n    </div>\n    \n    <!-- Resumo -->\n    <div style=\"border-left:4px solid #C8102E;padding-left:16px;margin-bottom:24px;\">\n      <p style=\"font-size:15px;color:#333;line-height:1.6;margin:0;\">${ins.resumo_executivo || 'Análise em processamento.'}</p>\n    </div>\n    \n    <!-- KPIs -->\n    <div style=\"display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:24px;\">\n      <div style=\"background:#f9f9f9;border-radius:8px;padding:16px;text-align:center;\">\n        <p style=\"font-size:28px;font-weight:900;color:#1B3A6B;margin:0;\">${r.email_metrics?.total_enviados||0}</p>\n        <p style=\"font-size:11px;color:#888;margin:4px 0 0;\">Emails Enviados</p>\n      </div>\n      <div style=\"background:#f9f9f9;border-radius:8px;padding:16px;text-align:center;\">\n        <p style=\"font-size:28px;font-weight:900;color:#1B3A6B;margin:0;\">${r.email_metrics?.taxa_abertura||'0%'}</p>\n        <p style=\"font-size:11px;color:#888;margin:4px 0 0;\">Taxa Abertura</p>\n      </div>\n      <div style=\"background:#f9f9f9;border-radius:8px;padding:16px;text-align:center;\">\n        <p style=\"font-size:28px;font-weight:900;color:#C8102E;margin:0;\">${r.total_cupons_usados||0}</p>\n        <p style=\"font-size:11px;color:#888;margin:4px 0 0;\">Cupons Usados</p>\n      </div>\n      <div style=\"background:#f9f9f9;border-radius:8px;padding:16px;text-align:center;\">\n        <p style=\"font-size:28px;font-weight:900;color:#16a34a;margin:0;\">${r.wpp_metrics?.taxa_resposta||'0%'}</p>\n        <p style=\"font-size:11px;color:#888;margin:4px 0 0;\">Resp. WhatsApp</p>\n      </div>\n    </div>\n    \n    <!-- Insights -->\n    <h2 style=\"color:#1B3A6B;font-size:16px;border-bottom:2px solid #e5e7eb;padding-bottom:8px;\">Insights da IA</h2>\n    <table style=\"width:100%;border-collapse:collapse;margin-bottom:24px;\">\n      <thead>\n        <tr style=\"background:#1B3A6B;\">\n          <th style=\"padding:10px 12px;color:white;text-align:left;font-size:12px;\">Insight</th>\n          <th style=\"padding:10px 12px;color:white;text-align:left;font-size:12px;\">Descrição</th>\n          <th style=\"padding:10px 12px;color:white;text-align:center;font-size:12px;\">Impacto</th>\n          <th style=\"padding:10px 12px;color:white;text-align:left;font-size:12px;\">Ação</th>\n        </tr>\n      </thead>\n      <tbody>${listaInsights}</tbody>\n    </table>\n    \n    <!-- Próxima campanha -->\n    ${ins.proxima_campanha ? `\n    <div style=\"background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:20px;\">\n      <h3 style=\"color:#ea580c;margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:1px;\">Próxima Campanha Recomendada</h3>\n      <p style=\"margin:0 0 8px;\"><strong>Tema:</strong> ${ins.proxima_campanha.tema||'-'}</p>\n      <p style=\"margin:0 0 8px;\"><strong>Desconto Sugerido:</strong> ${ins.proxima_campanha.desconto_sugerido||'-'}</p>\n      <p style=\"margin:0;\"><strong>Produtos:</strong> ${(ins.proxima_campanha.produtos_destaque||[]).join(', ')||'-'}</p>\n    </div>` : ''}\n    \n  </div>\n  \n  <div style=\"background:#f5f5f5;padding:16px;text-align:center;border-radius:0 0 12px 12px;\">\n    <p style=\"color:#999;font-size:12px;margin:0;\">QR Ofertas · Relatório gerado automaticamente por IA · ${new Date().toLocaleString('pt-BR')}</p>\n  </div>\n</div>`;\n\nreturn [{ json: { html, assunto: `[QR Ofertas] Relatório ML Semanal · Score ${d.score}/100 · ${d.semana}` } }];"
+      },
+      "id": "node-ml-email-build",
+      "name": "Montar Email do Relatório",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1700, 120]
+    },
+    {
+      "parameters": {
+        "sendTo": "SEU-EMAIL-ADMIN@gmail.com",
+        "subject": "={{ $json.assunto }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "node-ml-email-send",
+      "name": "Gmail · Relatório para Admin",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1920, 120],
+      "credentials": {
+        "gmailOAuth2": { "id": "gmail-cred", "name": "Gmail Nordestão" }
+      }
+    }
+  ],
+  "connections": {
+    "Toda segunda às 8h": {
+      "main": [[
+        { "node": "Campanhas Email (7 dias)", "type": "main", "index": 0 },
+        { "node": "Campanhas WPP (7 dias)", "type": "main", "index": 0 },
+        { "node": "Cupons Convertidos (7 dias)", "type": "main", "index": 0 },
+        { "node": "Eventos de Comportamento (7 dias)", "type": "main", "index": 0 }
+      ]]
+    },
+    "Campanhas Email (7 dias)": {
+      "main": [[{ "node": "Consolidar Dados", "type": "main", "index": 0 }]]
+    },
+    "Campanhas WPP (7 dias)": {
+      "main": [[{ "node": "Consolidar Dados", "type": "main", "index": 1 }]]
+    },
+    "Cupons Convertidos (7 dias)": {
+      "main": [[{ "node": "Consolidar Dados", "type": "main", "index": 2 }]]
+    },
+    "Eventos de Comportamento (7 dias)": {
+      "main": [[{ "node": "Consolidar Dados", "type": "main", "index": 3 }]]
+    },
+    "Consolidar Dados": {
+      "main": [[{ "node": "Compilar Relatório Semanal", "type": "main", "index": 0 }]]
+    },
+    "Compilar Relatório Semanal": {
+      "main": [[{ "node": "GPT-4o · Análise e Insights", "type": "main", "index": 0 }]]
+    },
+    "GPT-4o · Análise e Insights": {
+      "main": [[{ "node": "Parsear Insights IA", "type": "main", "index": 0 }]]
+    },
+    "Parsear Insights IA": {
+      "main": [[{ "node": "Salvar Insights no Supabase", "type": "main", "index": 0 }]]
+    },
+    "Salvar Insights no Supabase": {
+      "main": [[{ "node": "Montar Email do Relatório", "type": "main", "index": 0 }]]
+    },
+    "Montar Email do Relatório": {
+      "main": [[{ "node": "Gmail · Relatório para Admin", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "c3d4e5f6-a7b8-9012-cdef-123456789012",
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "qrofertas-nordestao"
+  },
+  "id": "c3d4e5f6-a7b8-9012-cdef-123456789011",
+  "tags": [{ "createdAt": "2026-06-28", "updatedAt": "2026-06-28", "id": "1", "name": "QR Ofertas" }]
+}

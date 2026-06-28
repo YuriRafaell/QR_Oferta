@@ -1,0 +1,173 @@
+.page {
+  @apply min-h-screen bg-white flex flex-col pb-12;
+}
+
+.header {
+  @apply flex items-center justify-between px-5 pt-8 pb-4;
+}
+
+.back {
+  @apply text-gray-400 text-sm font-body;
+}
+
+.logout {
+  @apply text-gray-400 text-xs font-body uppercase tracking-wider
+         border border-gray-200 px-3 py-1.5 rounded-lg;
+}
+
+/* ── Identity ── */
+
+.body {
+  @apply px-5 space-y-5;
+}
+
+.identity {
+  @apply pt-2;
+}
+
+.eyebrow {
+  @apply text-xs font-body text-nd-red font-extrabold uppercase tracking-widest mb-1;
+}
+
+.name {
+  @apply font-display text-nd-blue leading-none;
+  font-size: clamp(2.2rem, 10vw, 3rem);
+}
+
+.email {
+  @apply font-body text-gray-400 text-sm mt-1;
+}
+
+/* ── Code card ── */
+
+.codeCard {
+  @apply bg-nd-blue rounded-3xl p-6 flex flex-col items-center gap-3;
+}
+
+.codeLabel {
+  @apply font-body text-xs text-white/70 uppercase tracking-widest;
+}
+
+.codeRow {
+  @apply flex gap-2;
+}
+
+.codeChar {
+  @apply flex items-center justify-center
+         rounded-xl
+         font-display text-nd-blue
+         bg-white;
+  width: clamp(2rem, 10vw, 2.75rem);
+  height: clamp(2.5rem, 12vw, 3.5rem);
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+}
+
+.copyBtn {
+  @apply font-body text-sm text-nd-orange font-bold
+         border border-nd-orange/50 rounded-xl px-5 py-2
+         active:scale-95 transition-all;
+}
+
+.codeHint {
+  @apply font-body text-xs text-white/60 text-center;
+}
+
+/* ── Summary ── */
+
+.summary {
+  @apply flex items-center justify-center
+         bg-red-50 border border-nd-red/20 rounded-2xl;
+}
+
+.summaryItem {
+  @apply flex-1 flex flex-col items-center py-4;
+}
+
+.summaryVal {
+  @apply font-display text-nd-red text-2xl leading-none;
+}
+
+.summaryLbl {
+  @apply font-body text-xs text-gray-400 mt-1;
+}
+
+.summaryDivider {
+  @apply w-px h-10 bg-nd-red/20;
+}
+
+/* ── History ── */
+
+.histSection {
+  @apply space-y-2;
+}
+
+.histTitle {
+  @apply font-body text-xs text-gray-400 uppercase tracking-widest mb-3;
+}
+
+.histItem {
+  @apply bg-white border border-gray-200 rounded-2xl px-4 py-3.5
+         flex items-start gap-3 shadow-sm;
+}
+
+.histMain {
+  @apply flex-1;
+}
+
+.histProduct {
+  @apply font-body text-nd-blue text-sm font-semibold leading-snug;
+}
+
+.histPricing {
+  @apply flex items-baseline gap-2 mt-1;
+}
+
+.histPaid {
+  @apply font-display text-nd-red text-lg leading-none;
+}
+
+.histOriginal {
+  @apply font-body text-gray-400 text-xs line-through;
+}
+
+.histDiscount {
+  @apply font-body text-nd-red text-xs font-bold;
+}
+
+.histMeta {
+  @apply font-body text-xs text-gray-400 mt-1;
+}
+
+.histCode {
+  @apply font-body text-xs text-gray-400 mt-0.5;
+  & strong { @apply text-nd-blue; }
+}
+
+.histSaved {
+  @apply flex flex-col items-end;
+}
+
+.histSavedLabel {
+  @apply font-body text-xs text-gray-400;
+}
+
+.histSavedValue {
+  @apply font-body text-nd-red text-sm font-bold;
+}
+
+/* ── States ── */
+
+.loading {
+  @apply flex justify-center py-10;
+}
+
+.spinner {
+  @apply w-6 h-6 border-2 border-nd-red border-t-transparent rounded-full animate-spin;
+}
+
+.empty {
+  @apply text-center py-10 space-y-1;
+  & p {
+    @apply font-body text-sm text-gray-400;
+  }
+}

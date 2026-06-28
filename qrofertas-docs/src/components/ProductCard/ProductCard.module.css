@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════
+   PRODUCT CARD — iFood-inspired vertical card
+   ═══════════════════════════════════════ */
+
+.card {
+  @apply relative bg-white rounded-2xl overflow-hidden cursor-pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:active {
+  transform: scale(0.97);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ── Grid variant (default — 2 columns) ── */
+.grid {
+  width: 100%;
+}
+
+/* ── Promo variant (horizontal scroll) ── */
+.promo {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+/* ── Image / emoji area ── */
+.imageArea {
+  @apply relative flex items-center justify-center;
+  height: 120px;
+}
+
+.promo .imageArea {
+  height: 108px;
+}
+
+.emoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.promo .emoji {
+  font-size: 3rem;
+}
+
+/* Discount badge — top left */
+.discountBadge {
+  @apply absolute top-2 left-2
+         font-body font-extrabold text-white bg-nd-red
+         rounded-full;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.45rem;
+  letter-spacing: 0.02em;
+}
+
+/* In-cart checkmark — top right */
+.inCartMark {
+  @apply absolute top-2 right-2
+         font-body font-bold text-white bg-nd-blue
+         rounded-full flex items-center justify-center;
+  font-size: 0.65rem;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* ── Info area ── */
+.info {
+  @apply px-3 pb-3 pt-2;
+}
+
+.name {
+  @apply font-body font-bold text-nd-blue;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.1em;
+  margin-bottom: 0.35rem;
+}
+
+.bottomRow {
+  @apply flex items-end justify-between;
+}
+
+.pricing {
+  @apply flex flex-col;
+}
+
+.original {
+  @apply font-body text-gray-400 line-through;
+  font-size: 0.68rem;
+}
+
+.final {
+  @apply font-display text-nd-red leading-none;
+  font-size: 1.15rem;
+}
+
+.full {
+  @apply font-display text-nd-blue leading-none;
+  font-size: 1.15rem;
+}
+
+/* Sponsored strip — bottom of image area */
+.sponsoredStrip {
+  @apply absolute bottom-0 left-0 right-0
+         font-body font-bold text-amber-800 bg-amber-100/90
+         text-center;
+  font-size: 0.6rem;
+  padding: 0.2rem 0;
+  letter-spacing: 0.02em;
+  border-top: 1px solid rgba(180,130,0,0.15);
+}
+
+/* ── Add button ── */
+.addBtn {
+  @apply flex items-center justify-center
+         bg-nd-red text-white font-body font-black
+         rounded-full transition-all;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(200,16,46,0.35);
+}
+
+.addBtnActive {
+  @apply bg-nd-blue;
+  box-shadow: 0 2px 6px rgba(0,75,135,0.35);
+}
+
+.addBtn:active {
+  transform: scale(0.9);
+}

@@ -1,0 +1,427 @@
+.page {
+  @apply min-h-screen bg-gray-50 pb-12;
+}
+
+/* ── Header ── */
+.header {
+  @apply bg-white px-5 pt-8 pb-5 border-b border-gray-100;
+}
+.back {
+  @apply font-body text-sm text-gray-400 block mb-3;
+}
+.title {
+  @apply font-display text-nd-blue leading-none;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+}
+.subtitle {
+  @apply font-body text-xs text-gray-400 mt-1;
+}
+
+/* ── Savings hero ── */
+.savingsHero {
+  @apply bg-nd-red mx-4 mt-4 rounded-2xl p-5 text-center;
+}
+.savingsLabel {
+  @apply font-body text-white/70 uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.25rem;
+}
+.savingsValue {
+  @apply font-display text-white leading-none;
+  font-size: clamp(2.5rem, 12vw, 3.5rem);
+}
+.savingsSub {
+  @apply font-body text-white/60 mt-1;
+  font-size: 0.75rem;
+}
+
+/* ── Gamification section ── */
+.gameSection {
+  @apply bg-white mx-4 mt-4 rounded-2xl p-4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.gameHeader {
+  @apply flex items-center justify-between mb-3;
+}
+.gameTitle {
+  @apply font-body font-extrabold text-gray-400 uppercase;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+.gameBadge {
+  @apply font-body font-black text-white bg-nd-red rounded-full;
+  font-size: 0.65rem;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Seals */
+.sealsRow {
+  @apply flex gap-2 flex-wrap mb-3;
+}
+.seal {
+  @apply flex items-center justify-center rounded-full;
+  width: 36px;
+  height: 36px;
+}
+.sealFilled {
+  @apply bg-nd-red text-white;
+}
+.sealEmpty {
+  @apply bg-gray-100 text-gray-300;
+}
+
+/* Rules */
+.gameRules {
+  @apply flex flex-col gap-2 mb-3;
+}
+.gameRule {
+  @apply flex items-center gap-2 text-gray-400;
+  font-size: 0.75rem;
+  font-family: var(--font-body, sans-serif);
+}
+.gameRuleDone {
+  @apply text-nd-blue font-bold;
+}
+.gameRuleIcon {
+  @apply flex-shrink-0 w-4 text-center;
+  font-size: 0.8rem;
+}
+.gameRuleCount {
+  @apply ml-auto font-black text-nd-red;
+  font-size: 0.7rem;
+}
+
+/* Progress bar */
+.progressWrap {
+  @apply mb-3;
+}
+.progressBar {
+  @apply w-full rounded-full bg-gray-100 overflow-hidden;
+  height: 6px;
+}
+.progressFill {
+  @apply bg-nd-red rounded-full h-full transition-all;
+}
+.progressHint {
+  @apply font-body text-gray-400 mt-1;
+  font-size: 0.68rem;
+}
+
+/* Sponsored nudge */
+.sponsoredNudge {
+  @apply flex items-center gap-2 bg-amber-50 rounded-xl px-3 py-2;
+  border: 1px solid #FCD34D;
+}
+.sponsoredNudgeDone {
+  @apply bg-green-50;
+  border-color: #86EFAC;
+}
+.nudgeStar {
+  @apply text-amber-400 flex-shrink-0;
+  font-size: 1rem;
+}
+.sponsoredNudge p {
+  @apply font-body text-gray-600;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+.sponsoredNudgeDone .nudgeStar {
+  @apply text-green-500;
+}
+
+/* ── Code section ── */
+.codeSection {
+  @apply bg-nd-blue mx-4 mt-4 rounded-2xl py-5 flex flex-col items-center gap-3;
+}
+.codeLabel {
+  @apply font-body text-white/60 uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+.codeRow {
+  @apply flex gap-2;
+}
+.codeChar {
+  @apply flex items-center justify-center
+         bg-white rounded-xl font-display text-nd-blue;
+  width: clamp(2rem, 10vw, 2.75rem);
+  height: clamp(2.5rem, 12vw, 3.5rem);
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+}
+.codeHint {
+  @apply font-body text-white/50 text-center px-6;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* ── Items list ── */
+.items {
+  @apply mx-4 mt-4 bg-white rounded-2xl overflow-hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.itemsTitle {
+  @apply font-body font-extrabold text-gray-400 uppercase px-4 pt-4 pb-2;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+.item {
+  @apply flex items-start gap-3 px-4 py-3.5 border-b border-gray-50 last:border-b-0;
+}
+.itemEmoji {
+  font-size: 2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.itemInfo {
+  @apply flex-1 min-w-0;
+}
+.itemName {
+  @apply font-body font-bold text-nd-blue text-sm leading-snug;
+}
+.sponsoredInline {
+  @apply text-amber-400;
+}
+.itemPricing {
+  @apply flex items-center gap-2 mt-1 flex-wrap;
+}
+.itemOriginal {
+  @apply font-body text-gray-400 text-xs line-through;
+}
+.itemFinal {
+  @apply font-display text-nd-red;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.itemBadge {
+  @apply font-body font-extrabold text-white bg-nd-red rounded-full;
+  font-size: 0.62rem;
+  padding: 0.15rem 0.4rem;
+}
+.sponsoredTag {
+  @apply font-body font-bold text-amber-600 bg-amber-50 rounded-full;
+  font-size: 0.6rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid #FCD34D;
+}
+.itemSaved {
+  @apply font-body text-nd-red text-xs mt-0.5;
+}
+.removeBtn {
+  @apply font-body text-gray-300 text-xl flex-shrink-0 leading-none
+         active:text-nd-red transition-colors;
+  margin-top: -0.15rem;
+}
+
+/* ── Actions ── */
+.actions {
+  @apply mx-4 mt-4 flex flex-col gap-3;
+}
+.finalizeBtn {
+  @apply font-body font-black text-white bg-nd-red
+         rounded-2xl py-4 text-center
+         active:scale-95 transition-transform;
+  font-size: 1rem;
+  box-shadow: 0 4px 16px rgba(196,30,58,0.3);
+}
+.moreBtn {
+  @apply font-body font-bold text-nd-blue bg-white
+         rounded-2xl py-3.5 text-center text-sm
+         active:scale-95 transition-transform;
+  border: 2px solid #1B3A6B;
+}
+.clearBtn {
+  @apply font-body text-gray-400 text-sm text-center py-2;
+}
+
+/* ══════════════════════════════════════════════════════
+   CHECKOUT VIEW
+══════════════════════════════════════════════════════ */
+.checkoutTop {
+  @apply bg-nd-blue px-5 pt-10 pb-6;
+}
+.checkoutEyebrow {
+  @apply font-body text-white/60 uppercase;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.4rem;
+}
+.checkoutTitle {
+  @apply font-display text-white leading-none;
+  font-size: clamp(2.6rem, 11vw, 3.2rem);
+}
+
+/* Code card in checkout */
+.checkoutCodeCard {
+  @apply bg-white mx-4 -mt-4 rounded-2xl py-6 flex flex-col items-center gap-3;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+.checkoutCodeLabel {
+  @apply font-body text-gray-400 uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+.checkoutCodeHint {
+  @apply font-body text-gray-400 text-center px-6;
+  font-size: 0.72rem;
+}
+
+/* Savings breakdown */
+.checkoutSavings {
+  @apply mx-4 mt-4 bg-white rounded-2xl px-5 py-4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.checkoutSavingsRow {
+  @apply flex justify-between font-body text-gray-600 py-1.5 border-b border-gray-50;
+  font-size: 0.85rem;
+}
+.checkoutSavingsRow:last-child {
+  @apply border-0;
+}
+.savingsGreen {
+  @apply text-green-600 font-bold;
+}
+.checkoutTotal {
+  @apply flex justify-between font-display text-nd-blue py-2 mt-1;
+  font-size: 1.2rem;
+}
+
+/* Seals in checkout */
+.checkoutSeals {
+  @apply mx-4 mt-4 bg-nd-red rounded-2xl px-5 py-4;
+}
+.checkoutSealsLabel {
+  @apply font-body text-white/70 uppercase mb-3;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+.checkoutSeals .sealsRow .sealFilled {
+  background: rgba(255,255,255,0.25);
+  color: white;
+}
+
+/* Checkout actions */
+.checkoutActions {
+  @apply mx-4 mt-4 flex flex-col gap-3;
+}
+.doneBtn {
+  @apply font-body font-black text-nd-blue bg-white
+         rounded-2xl py-4 text-center
+         active:scale-95 transition-transform;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.backCheckoutBtn {
+  @apply font-body text-gray-400 text-sm text-center py-2;
+}
+
+/* ══════════════════════════════════════════════════════
+   CELEBRATION VIEW
+══════════════════════════════════════════════════════ */
+.celebratePage {
+  @apply min-h-screen bg-white pb-12;
+}
+
+.celebrateTop {
+  @apply bg-nd-red px-5 pt-10 pb-8 flex flex-col items-center text-center;
+}
+.celebrateEmoji {
+  font-size: 3.5rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  animation: bounce 0.8s ease infinite alternate;
+}
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+.celebrateTitle {
+  @apply font-display text-white leading-none mb-3;
+  font-size: clamp(3rem, 14vw, 4rem);
+}
+.celebrateSub {
+  @apply font-body text-white/80 leading-relaxed;
+  font-size: 0.9rem;
+  max-width: 28ch;
+}
+
+.celebrateSavingsCard {
+  @apply mx-4 -mt-4 bg-white rounded-2xl py-6 flex flex-col items-center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+.celebrateSavingsLabel {
+  @apply font-body text-gray-400 uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.35rem;
+}
+.celebrateSavingsValue {
+  @apply font-display text-nd-red leading-none;
+  font-size: clamp(3rem, 14vw, 4.5rem);
+}
+.celebrateSavingsContext {
+  @apply font-body text-gray-400 mt-1;
+  font-size: 0.72rem;
+}
+
+.celebrateSeals {
+  @apply mx-4 mt-4 bg-amber-50 rounded-2xl px-5 py-4;
+  border: 1px solid rgba(251,191,36,0.4);
+}
+.celebrateSealsLabel {
+  @apply font-body font-extrabold text-amber-700 uppercase mb-3;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+}
+.celebrateSealsHint {
+  @apply font-body text-amber-600 mt-2;
+  font-size: 0.72rem;
+}
+.celebrateSeals .sealFilled {
+  @apply bg-amber-400 text-white;
+}
+
+.celebrateProducts {
+  @apply mx-4 mt-4 bg-white rounded-2xl overflow-hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.celebrateProductsTitle {
+  @apply font-body font-extrabold text-gray-400 uppercase px-4 pt-4 pb-2;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+.celebrateProduct {
+  @apply flex items-center gap-3 px-4 py-3 border-b border-gray-50 last:border-b-0;
+}
+.celebrateProductEmoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.celebrateProductName {
+  @apply font-body text-nd-blue text-sm flex-1 min-w-0 leading-snug;
+}
+.celebrateProductRight {
+  @apply flex items-center gap-1.5 flex-shrink-0;
+}
+.celebrateProductPrice {
+  @apply font-display text-nd-red;
+  font-size: 1rem;
+}
+.celebrateProductBadge {
+  @apply font-body font-extrabold text-white bg-nd-red rounded-full;
+  font-size: 0.6rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.celebrateActions {
+  @apply mx-4 mt-6;
+}
+.newPurchaseBtn {
+  @apply w-full font-body font-black text-white bg-nd-blue
+         rounded-2xl py-4 text-center
+         active:scale-95 transition-transform;
+  font-size: 1rem;
+  box-shadow: 0 4px 16px rgba(27,58,107,0.25);
+}

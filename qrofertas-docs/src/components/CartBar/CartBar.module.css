@@ -1,0 +1,61 @@
+.bar {
+  @apply fixed bottom-0 left-1/2 -translate-x-1/2
+         w-full max-w-[430px]
+         flex items-center justify-between
+         bg-nd-blue px-5 py-3.5;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.18);
+  z-index: 50;
+}
+
+/* ── Estado logado ── */
+.left {
+  @apply flex flex-col;
+}
+
+.count {
+  @apply font-body text-white/60 leading-none;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.15rem;
+}
+
+.savings {
+  @apply font-display text-white leading-none;
+  font-size: 1.15rem;
+}
+
+.btn {
+  @apply font-body font-black text-nd-blue bg-white
+         rounded-xl px-5 py-2.5
+         active:scale-95 transition-transform;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  white-space: nowrap;
+}
+
+/* ── Estado não logado — incentivo de cadastro ── */
+.incentive {
+  @apply flex flex-col flex-1 mr-3;
+}
+
+.incentiveTitle {
+  @apply font-body font-bold text-white leading-none;
+  font-size: 0.78rem;
+  margin-bottom: 0.2rem;
+}
+
+.incentiveSub {
+  @apply font-body text-white/70 leading-snug;
+  font-size: 0.72rem;
+}
+
+.registerBtn {
+  @apply font-body font-black text-nd-blue bg-white
+         rounded-xl px-4 py-2.5
+         active:scale-95 transition-transform;
+  font-size: 0.82rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  white-space: nowrap;
+  border: 2px solid #F47920;
+}

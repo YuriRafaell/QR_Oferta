@@ -1,0 +1,238 @@
+.page {
+  @apply min-h-screen bg-zinc-950 flex flex-col px-5 pt-10 pb-8;
+}
+
+/* ── Tela inicial ── */
+.topBar {
+  @apply flex items-center justify-between mb-2;
+}
+
+.topMeta {
+  @apply font-body text-xs text-zinc-600 uppercase tracking-widest;
+}
+
+.cashierTag {
+  @apply font-body text-xs text-amber-400 font-bold bg-amber-400/10 px-3 py-1 rounded-full;
+}
+
+.headline {
+  @apply font-display text-white leading-none;
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
+}
+
+.subline {
+  @apply font-body text-zinc-500 text-sm mt-2 mb-8;
+}
+
+.fieldLabel {
+  @apply font-body text-xs text-zinc-500 uppercase tracking-widest block mb-2;
+}
+
+.codeInput {
+  @apply w-full bg-zinc-900 border border-zinc-700 rounded-xl px-5 py-5
+         font-display text-white text-2xl tracking-[0.3em] placeholder:text-zinc-800
+         focus:outline-none focus:border-amber-400 transition-colors text-center uppercase;
+}
+
+.error {
+  @apply flex items-center gap-3 bg-red-950 border border-red-800
+         rounded-xl px-4 py-3 mb-4;
+}
+
+.errorIcon {
+  @apply text-red-400 text-lg;
+}
+
+.errorText {
+  @apply font-body text-red-400 text-sm;
+}
+
+.flowInfo {
+  @apply bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 mb-6;
+}
+
+.flowTitle {
+  @apply font-body text-xs text-zinc-600 uppercase tracking-wider mb-2;
+}
+
+.flowList {
+  @apply space-y-1.5;
+}
+
+.flowItem {
+  @apply font-body text-xs text-zinc-400 flex items-start gap-2;
+}
+
+.flowNum {
+  @apply text-amber-400 flex-shrink-0 mt-0.5;
+}
+
+.flowConnected {
+  @apply font-body text-xs text-emerald-400 flex items-start gap-2;
+}
+
+.flowOffline {
+  @apply font-body text-xs text-zinc-600 flex items-start gap-2;
+}
+
+.validateBtn {
+  @apply w-full bg-amber-400 text-zinc-950 font-body font-black text-lg py-5 rounded-2xl
+         active:scale-95 transition-transform disabled:opacity-30 disabled:pointer-events-none mt-auto;
+}
+
+/* ── Produto encontrado ── */
+.foundPage {
+  @apply min-h-screen bg-zinc-950 flex flex-col px-5 pt-10;
+}
+
+.backBtn {
+  @apply font-body text-xs text-zinc-600 uppercase tracking-wider mb-8 flex items-center gap-2;
+}
+
+.validLabel {
+  @apply font-body text-xs text-amber-400 font-extrabold uppercase tracking-widest mb-1;
+}
+
+.foundHeadline {
+  @apply font-display text-white leading-none mb-2;
+  font-size: 2.5rem;
+}
+
+.validationSource {
+  @apply font-body text-xs mb-6 flex items-center gap-1;
+}
+
+.sourceN8n {
+  @apply text-emerald-400;
+}
+
+.sourceLocal {
+  @apply text-zinc-500;
+}
+
+.productCard {
+  @apply bg-zinc-900 border border-amber-400/40 rounded-2xl p-5 mb-4 flex items-center gap-4;
+}
+
+.productEmoji {
+  @apply text-4xl;
+}
+
+.productName {
+  @apply font-body font-bold text-white;
+}
+
+.productCategory {
+  @apply font-body text-zinc-500 text-sm;
+}
+
+.priceRow {
+  @apply flex items-baseline gap-3 mt-2;
+}
+
+.priceMain {
+  @apply font-display text-amber-400;
+  font-size: 1.75rem;
+}
+
+.priceOriginal {
+  @apply font-body text-zinc-600 text-sm line-through;
+}
+
+.discountTag {
+  @apply font-body text-xs font-extrabold text-white bg-red-500 px-2 py-0.5 rounded-full;
+}
+
+.codeRow {
+  @apply bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 mb-8
+         flex items-center justify-between;
+}
+
+.codeLabel {
+  @apply font-body text-xs text-zinc-500 uppercase tracking-wider;
+}
+
+.codeValue {
+  @apply font-display text-white tracking-widest;
+}
+
+.confirmBtn {
+  @apply w-full bg-amber-400 text-zinc-950 font-body font-black text-lg py-5 rounded-2xl
+         active:scale-95 transition-transform mt-auto;
+}
+
+/* ── Sucesso ── */
+.successPage {
+  @apply min-h-screen bg-zinc-950 flex flex-col items-center justify-center px-6 text-center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.successCircle {
+  @apply w-24 h-24 bg-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6;
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+.successCheck {
+  @apply text-5xl;
+}
+
+.successTitle {
+  @apply font-display text-emerald-400 leading-none;
+  font-size: 3.5rem;
+}
+
+.successSub {
+  @apply font-display text-white leading-none mb-6;
+  font-size: 3.5rem;
+}
+
+.receiptCard {
+  @apply bg-zinc-900 rounded-2xl px-6 py-4 border border-zinc-800 text-left space-y-2 w-full;
+}
+
+.receiptRow {
+  @apply flex justify-between;
+}
+
+.receiptLabel {
+  @apply font-body text-zinc-500 text-sm;
+}
+
+.receiptValue {
+  @apply font-body text-white text-sm font-bold;
+}
+
+.receiptDiscount {
+  @apply font-body text-emerald-400 text-sm font-bold;
+}
+
+.receiptTotal {
+  @apply font-display text-amber-400;
+  font-size: 1.5rem;
+}
+
+.receiptDivider {
+  @apply flex justify-between pt-2 border-t border-zinc-800;
+}
+
+.receiptLabelXs {
+  @apply font-body text-zinc-500 text-xs;
+}
+
+.receiptCode {
+  @apply font-display text-zinc-400 tracking-widest text-sm;
+}
+
+.resetHint {
+  @apply font-body text-zinc-600 text-xs mt-6;
+}

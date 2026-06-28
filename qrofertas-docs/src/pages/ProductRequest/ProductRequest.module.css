@@ -1,0 +1,161 @@
+.page {
+  @apply min-h-screen bg-white flex flex-col px-5 pt-10 pb-8;
+}
+
+.back {
+  @apply text-gray-400 text-sm font-body mb-4 self-start;
+}
+
+.eyebrow {
+  @apply font-body text-xs text-nd-red font-extrabold uppercase tracking-widest mb-2;
+}
+
+.headline {
+  @apply font-display text-nd-blue leading-none mb-2;
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
+}
+
+.description {
+  @apply font-body text-gray-500 text-sm leading-relaxed mb-6;
+}
+
+.fieldLabel {
+  @apply font-body text-xs text-gray-500 uppercase tracking-widest block mb-2;
+}
+
+.input {
+  @apply w-full bg-white border-2 border-nd-blue/30 rounded-xl px-4 py-4
+         font-body text-gray-900 text-base placeholder:text-gray-400
+         focus:outline-none focus:border-nd-red transition-colors mb-3;
+}
+
+/* ── Marca ── */
+.brandRow {
+  @apply mb-3;
+}
+
+.brandInput {
+  @apply w-full bg-white border-2 border-nd-blue/20 rounded-xl px-4 py-3
+         font-body text-gray-900 text-sm placeholder:text-gray-400
+         focus:outline-none focus:border-nd-red transition-colors;
+}
+
+/* ── Sugestões ao vivo ── */
+.suggestions {
+  @apply border border-gray-200 rounded-2xl overflow-hidden mb-4;
+}
+
+.suggestTitle {
+  @apply font-body text-xs text-gray-400 uppercase tracking-wider px-4 py-2.5
+         bg-gray-50 border-b border-gray-100;
+}
+
+.suggestion {
+  @apply w-full flex items-center gap-3 px-4 py-3 text-left
+         border-b border-gray-100 last:border-b-0
+         active:bg-red-50 transition-colors;
+}
+
+.suggestEmoji {
+  @apply text-2xl leading-none flex-shrink-0;
+}
+
+.suggestInfo {
+  @apply flex-1 min-w-0;
+}
+
+.suggestName {
+  @apply font-body font-bold text-nd-blue text-sm block leading-tight;
+}
+
+.suggestMeta {
+  @apply font-body text-xs text-gray-400;
+}
+
+.suggestPrice {
+  @apply font-body font-bold text-nd-red text-sm flex-shrink-0;
+}
+
+.suggestOld {
+  @apply text-gray-400 font-normal mr-1;
+}
+
+/* ── Corredor onde estou ── */
+.locationSection {
+  @apply mb-4;
+}
+
+.locationCard {
+  @apply flex items-center gap-3 bg-blue-50 border border-nd-blue/20
+         rounded-xl px-4 py-3 mb-2;
+}
+
+.locationIcon {
+  @apply text-nd-red text-lg leading-none flex-shrink-0;
+}
+
+.locationMeta {
+  @apply font-body text-xs text-gray-400 uppercase tracking-wider;
+}
+
+.locationValue {
+  @apply font-body text-nd-blue font-bold;
+}
+
+.corridorPicker {
+  @apply flex gap-1.5 overflow-x-auto pb-1;
+  scrollbar-width: none;
+}
+.corridorPicker::-webkit-scrollbar { display: none; }
+
+.corrBtn {
+  @apply flex flex-col items-center flex-shrink-0 rounded-xl border border-gray-200 bg-white
+         active:scale-95 transition-all;
+  min-width: 3rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.corrBtnActive {
+  @apply flex flex-col items-center flex-shrink-0 rounded-xl border border-nd-red bg-nd-red
+         active:scale-95 transition-all;
+  min-width: 3rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.corrBtnNum {
+  @apply font-body font-extrabold leading-none;
+  font-size: 1rem;
+  color: #374151;
+}
+.corrBtnActive .corrBtnNum { color: white; }
+
+.corrBtnLabel {
+  @apply font-body leading-none mt-0.5;
+  font-size: 0.55rem;
+  color: #9ca3af;
+}
+.corrBtnActive .corrBtnLabel { color: rgba(255,255,255,0.8); }
+
+.suggestSeal {
+  @apply font-bold;
+  color: #d97706;
+}
+
+.feedback {
+  @apply flex items-center gap-2 bg-red-50 border border-nd-red/30
+         rounded-xl px-4 py-3 mb-4 font-body text-sm text-nd-red;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.actions {
+  @apply mt-auto space-y-3;
+}
+
+.hint {
+  @apply text-center font-body text-xs text-gray-300;
+}
