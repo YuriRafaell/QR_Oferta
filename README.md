@@ -2,6 +2,16 @@
 
 <h2 align="center">Encontre. Compare. Economize. </h2>
 
+_____
+### Hackthon do Sol - Trilha Varejo Alimentar: Experiência híbrida e fidelização do cliente
+
+### Equipe Overcome All
+
+### Participantes:
+- Líder: Lucas Matheus de Lima - Desenvolvedor Independente
+- Luana Mariele De Lima - Analista de Sucesso do Cliente Pleno
+- Fabiano Leocadio Marques - Analista de Dados 
+- Yuri Rafael Santos de Araújo - Desenvolvedor Front-End
 
 > **Link de Produção Acessível(Cliente):** [https://qrofertas.site/](https://qrofertas.site/)
 
